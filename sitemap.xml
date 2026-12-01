@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-  <!-- ═══ Main Site ═══ -->
   <url>
     <loc>https://ajayadesign.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://ajayadesign.com/web/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
   </url>
   <url>
     <loc>https://ajayadesign.com/edge/</loc>
@@ -27,15 +30,11 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-
-  <!-- ═══ Ankita Dahal ═══ -->
   <url>
     <loc>https://ajayadesign.com/works/portfolio/ankita-dahal/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-
-  <!-- ═══ Apex Auto Collision ═══ -->
   <url>
     <loc>https://ajayadesign.com/works/automotive/apex-auto/</loc>
     <changefreq>monthly</changefreq>
@@ -71,8 +70,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
-
-  <!-- ═══ Apex Auto Collision (New) ═══ -->
   <url>
     <loc>https://ajayadesign.com/works/automotive/apex-auto-collision/</loc>
     <changefreq>monthly</changefreq>
@@ -109,13 +106,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://ajayadesign.com/works/automotive/apex-auto-collision/report.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-
-  <!-- ═══ Austin Barbell ═══ -->
-  <url>
     <loc>https://ajayadesign.com/works/fitness/austin-barbell/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -145,8 +135,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-
-  <!-- ═══ CompuPLUS ═══ -->
   <url>
     <loc>https://ajayadesign.com/works/tech/compu-plus/</loc>
     <changefreq>monthly</changefreq>
@@ -177,8 +165,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-
-  <!-- ═══ Everest Phones ═══ -->
   <url>
     <loc>https://ajayadesign.com/works/tech/everest-phone/</loc>
     <changefreq>monthly</changefreq>
@@ -204,15 +190,11 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-
-  <!-- ═══ Flicks by Riri ═══ -->
   <url>
     <loc>https://ajayadesign.com/works/photography/flicks-by-riri/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-
-  <!-- ═══ Isla Noor Accessories ═══ -->
   <url>
     <loc>https://ajayadesign.com/works/ecommerce/isla-noor/</loc>
     <changefreq>monthly</changefreq>
@@ -243,15 +225,11 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-
-  <!-- ═══ Magnet Moments Co. (redirect to magnetmomentsco.github.io) ═══ -->
   <url>
     <loc>https://ajayadesign.com/works/redirects/magnetmomentsco/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
-
-  <!-- ═══ Memory Lane Studio TX ═══ -->
   <url>
     <loc>https://ajayadesign.com/works/ecommerce/memory-lane/</loc>
     <changefreq>monthly</changefreq>
@@ -282,15 +260,11 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-
-  <!-- ═══ Monument Pilates (redirect to monumentpilates.github.io) ═══ -->
   <url>
     <loc>https://ajayadesign.com/works/redirects/monument-pilates/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
-
-  <!-- ═══ Next Step Estate Sales ═══ -->
   <url>
     <loc>https://ajayadesign.com/works/services/nextstep-es/</loc>
     <changefreq>monthly</changefreq>
@@ -321,15 +295,11 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-
-  <!-- ═══ Picture This Magnet (redirect to picturethismagnet.github.io) ═══ -->
   <url>
     <loc>https://ajayadesign.com/works/redirects/picture-this-magnet/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
-
-  <!-- ═══ Radha Madhav Dham ═══ -->
   <url>
     <loc>https://ajayadesign.com/works/services/radha-madhav/</loc>
     <changefreq>monthly</changefreq>
@@ -360,15 +330,11 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-
-  <!-- ═══ Sanskriti Chaulagain ═══ -->
   <url>
     <loc>https://ajayadesign.com/works/portfolio/sanskriti-chaulagain/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-
-  <!-- ═══ Sno Ball Dude Shave Ice ═══ -->
   <url>
     <loc>https://ajayadesign.com/works/food-bev/snoball-dude/</loc>
     <changefreq>monthly</changefreq>
@@ -394,8 +360,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-
-  <!-- ═══ The Magnet Guy ═══ -->
   <url>
     <loc>https://ajayadesign.com/works/ecommerce/the-magnet-guy/</loc>
     <changefreq>monthly</changefreq>
@@ -426,8 +390,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-
-  <!-- ═══ Velvet & Bloom ═══ -->
   <url>
     <loc>https://ajayadesign.com/works/ecommerce/velvet-bloom/</loc>
     <changefreq>monthly</changefreq>
@@ -463,8 +425,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-
-  <!-- ═══ Zach The Pilot ═══ -->
   <url>
     <loc>https://ajayadesign.com/works/services/zach-the-pilot/</loc>
     <changefreq>monthly</changefreq>
@@ -495,22 +455,16 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-
-  <!-- ═══ Website Grader ═══ -->
   <url>
     <loc>https://ajayadesign.com/grader/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
-
-  <!-- ═══ Process ═══ -->
   <url>
     <loc>https://ajayadesign.com/process/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
-
-  <!-- ═══ Blog ═══ -->
   <url>
     <loc>https://ajayadesign.com/blog/</loc>
     <changefreq>weekly</changefreq>
@@ -551,8 +505,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-
-  <!-- ═══ AI Automation ═══ -->
   <url>
     <loc>https://ajayadesign.com/ai-automation/</loc>
     <changefreq>weekly</changefreq>
@@ -588,8 +540,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-
-  <!-- ═══ Free Audit & Tools ═══ -->
   <url>
     <loc>https://ajayadesign.com/free-audit/</loc>
     <changefreq>monthly</changefreq>
@@ -605,8 +555,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-
-  <!-- ═══ 3D Print Academy ═══ -->
   <url>
     <loc>https://ajayadesign.com/3D-print/</loc>
     <changefreq>weekly</changefreq>
@@ -632,8 +580,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-
-  <!-- New Tools & Landing Pages (2026-03-31) -->
   <url>
     <loc>https://ajayadesign.com/24hr/</loc>
     <changefreq>weekly</changefreq>
@@ -649,29 +595,31 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-
-
+  <url>
+    <loc>https://ajayadesign.com/reviews/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
     <loc>https://ajayadesign.com/case-studies/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-
-  <!-- ═══ Before & After ═══ -->
   <url>
     <loc>https://ajayadesign.com/before-after/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
-
-  <!-- ═══ FAQ ═══ -->
   <url>
     <loc>https://ajayadesign.com/faq/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-
-  <!-- ═══ Industry Landing Pages ═══ -->
+  <url>
+    <loc>https://ajayadesign.com/about/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
     <loc>https://ajayadesign.com/industries/restaurants/</loc>
     <changefreq>monthly</changefreq>
@@ -688,19 +636,9 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://ajayadesign.com/reviews/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
     <loc>https://ajayadesign.com/resources/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://ajayadesign.com/about/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://ajayadesign.com/industries/real-estate/</loc>

@@ -100,6 +100,9 @@ _MIGRATIONS = [
 
     # ── Index for imported prospects ──
     ("ix_status_imported",   "prospects", "CREATE INDEX IF NOT EXISTS ix_prospects_status_imported ON prospects (status) WHERE status = 'imported'"),
+
+    # ── Contract-level payment tracking ──
+    ("payments",             "contracts", "ALTER TABLE contracts ADD COLUMN IF NOT EXISTS payments JSONB DEFAULT '[]'"),
 ]
 
 

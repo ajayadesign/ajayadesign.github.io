@@ -329,6 +329,11 @@ def sync_contract_to_firebase(contract_data: dict) -> bool:
             "build_short_id": contract_data.get("build_short_id", ""),
             "updated_at": {'.sv': 'timestamp'},
         })
+        # Only sync payments when the caller explicitly provides the key.
+        # This prevents bulk reconcile jobs (which may not carry payment data)
+        # from wiping Firebase-only payment records that aren't yet in Postgres.
+        if "payments" in contract_data:
+            ref.child("payments").set(contract_data["payments"] or [])
         logger.info(f"Firebase contracts/{short_id} synced → {contract_data.get('status')}")
         return True
     except Exception as e:

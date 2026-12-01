@@ -194,19 +194,21 @@
       </a>
 
       <!-- Desktop Links -->
-      <ul class="hidden md:flex items-center gap-8 text-sm font-medium">
-        <li><a href="/ai-automation/" class="nav-link hover:text-amd-red transition-colors font-semibold text-electric-blue">AI Automation</a></li>
-        <li><a href="/works/" class="nav-link hover:text-amd-red transition-colors">Works</a></li>
-        <li><a href="/blog/" class="nav-link hover:text-amd-red transition-colors">Blog</a></li>
-        <li><a href="/contact/" class="nav-link hover:text-amd-red transition-colors">Contact</a></li>
+      <ul class="hidden md:flex items-center gap-7 text-sm font-medium">
+        <li><a href="https://ai.ajayadesign.com/" class="nav-link hover:text-amd-red-text transition-colors font-semibold text-electric-blue">AI Agents</a></li>
+        <li><a href="https://web.ajayadesign.com/" class="nav-link hover:text-amd-red-text transition-colors">Web</a></li>
+        <li><a href="https://3d-print.ajayadesign.com/" class="nav-link hover:text-amd-red-text transition-colors">3D Print</a></li>
+        <li><a href="https://drones.ajayadesign.com/" target="_blank" rel="noopener noreferrer" class="nav-link hover:text-amd-red-text transition-colors">Drones ↗</a></li>
         <li class="relative group">
-          <button class="nav-link hover:text-amd-red transition-colors flex items-center gap-1" aria-label="More navigation options">More <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+          <button class="nav-link hover:text-amd-red-text transition-colors flex items-center gap-1" aria-label="More navigation options">More <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
           <ul class="absolute top-full right-0 mt-2 w-48 bg-surface-card border border-border-dim rounded-lg py-2 shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-            <li><a href="/edge/" class="block px-4 py-2 text-sm hover:text-amd-red hover:bg-surface-alt transition-colors">The Edge</a></li>
-            <li><a href="/grader/" class="block px-4 py-2 text-sm hover:text-amd-red hover:bg-surface-alt transition-colors">Grader</a></li>
-            <li><a href="/3D-print/" class="block px-4 py-2 text-sm hover:text-amd-red hover:bg-surface-alt transition-colors">3D Academy</a></li>
-            <li><a href="/tools/roi-calculator.html" class="block px-4 py-2 text-sm hover:text-amd-red hover:bg-surface-alt transition-colors">ROI Calculator</a></li>
-            <li><a href="/free-audit/" class="block px-4 py-2 text-sm text-green-400 hover:text-amd-red hover:bg-surface-alt transition-colors">Free Audit</a></li>
+            <li><a href="/works/" class="nav-link block px-4 py-2 text-sm hover:text-amd-red-text hover:bg-surface-alt transition-colors">Works (29+)</a></li>
+            <li><a href="/edge/" class="nav-link block px-4 py-2 text-sm hover:text-amd-red-text hover:bg-surface-alt transition-colors">The Edge</a></li>
+            <li><a href="/blog/" class="nav-link block px-4 py-2 text-sm hover:text-amd-red-text hover:bg-surface-alt transition-colors">Blog</a></li>
+            <li><a href="/grader/" class="nav-link block px-4 py-2 text-sm hover:text-amd-red-text hover:bg-surface-alt transition-colors">Website Grader</a></li>
+            <li><a href="/free-audit/" class="nav-link block px-4 py-2 text-sm text-green-400 hover:text-amd-red-text hover:bg-surface-alt transition-colors">Free Audit</a></li>
+            <li><a href="/about/" class="nav-link block px-4 py-2 text-sm hover:text-amd-red-text hover:bg-surface-alt transition-colors">About</a></li>
+            <li><a href="/contact/" class="nav-link block px-4 py-2 text-sm hover:text-amd-red-text hover:bg-surface-alt transition-colors">Contact</a></li>
           </ul>
         </li>
         <li>
@@ -215,6 +217,20 @@
           </a>
         </li>
       </ul>
+
+      <!-- Status Indicator -->
+      <div id="nav-system-status" class="hidden md:flex items-center gap-2 text-xs font-mono text-gray-400">
+        <span class="relative flex h-2 w-2">
+          <span id="nav-status-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gray-400 opacity-75"></span>
+          <span id="nav-status-dot" class="relative inline-flex rounded-full h-2 w-2 bg-gray-500"></span>
+        </span>
+        <span id="nav-status-text">Checking…</span>
+      </div>
+
+      <!-- Audio Toggle -->
+      <button id="audio-toggle" class="hidden md:flex items-center justify-center w-8 h-8 text-gray-400 hover:text-white transition-colors" aria-label="Toggle ambient audio" title="Ambient audio">
+        <svg id="audio-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M17.95 6.05a8 8 0 010 11.9M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707A1 1 0 0112 5.586v12.828a1 1 0 01-1.707.707L5.586 15z"/></svg>
+      </button>
 
       <!-- Mobile Menu Button -->
       <button id="mobile-menu-btn" class="relative z-10 md:hidden text-gray-400 hover:text-white" aria-label="Toggle menu">
@@ -228,28 +244,40 @@
     <!-- Mobile Menu -->
     <div id="mobile-menu" class="hidden md:hidden border-t border-border-dim bg-surface/95 backdrop-blur-lg">
       <ul class="flex flex-col gap-1 px-6 py-4 text-sm font-medium">
-        <li><a href="/ai-automation/" class="nav-link block py-2 hover:text-amd-red transition-colors font-semibold text-electric-blue">AI Automation</a></li>
-        <li><a href="/works/" class="nav-link block py-2 hover:text-amd-red transition-colors">Works</a></li>
-        <li><a href="/blog/" class="nav-link block py-2 hover:text-amd-red transition-colors">Blog</a></li>
-        <li><a href="/contact/" class="nav-link block py-2 hover:text-amd-red transition-colors">Contact</a></li>
+        <li><a href="https://ai.ajayadesign.com/" class="nav-link block py-2 hover:text-amd-red-text transition-colors font-semibold text-electric-blue">AI Agents</a></li>
+        <li><a href="https://web.ajayadesign.com/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">Web</a></li>
+        <li><a href="https://3d-print.ajayadesign.com/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">3D Print</a></li>
+        <li><a href="https://drones.ajayadesign.com/" target="_blank" rel="noopener noreferrer" class="nav-link block py-2 hover:text-amd-red-text transition-colors">Drones ↗</a></li>
         <li class="pt-2 border-t border-border-dim mt-2">
           <p class="text-xs text-gray-400 font-mono py-1">More</p>
         </li>
-        <li><a href="/edge/" class="nav-link block py-2 hover:text-amd-red transition-colors">The Edge</a></li>
-        <li><a href="/grader/" class="nav-link block py-2 hover:text-amd-red transition-colors">Grader</a></li>
-        <li><a href="/3D-print/" class="nav-link block py-2 hover:text-amd-red transition-colors">3D Academy</a></li>
-        <li><a href="/tools/roi-calculator.html" class="nav-link block py-2 hover:text-amd-red transition-colors">ROI Calculator</a></li>
-        <li><a href="/free-audit/" class="nav-link block py-2 hover:text-amd-red transition-colors font-semibold text-green-400">Free Audit</a></li>
+        <li><a href="/works/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">Works (29+)</a></li>
+        <li><a href="/edge/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">The Edge</a></li>
+        <li><a href="/blog/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">Blog</a></li>
+        <li><a href="/grader/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">Website Grader</a></li>
+        <li><a href="/free-audit/" class="nav-link block py-2 hover:text-amd-red-text transition-colors font-semibold text-green-400">Free Audit</a></li>
+        <li><a href="/about/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">About</a></li>
+        <li><a href="/contact/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">Contact</a></li>
         <li class="pt-2">
           <a href="/contact/" class="block text-center px-5 py-2 bg-amd-red-btn text-white rounded font-mono text-sm hover:bg-red-800 transition-colors">
             Start Free
           </a>
+        </li>
+        <li class="pt-2">
+          <div id="mobile-system-status" class="flex items-center gap-2 text-xs font-mono text-gray-400">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gray-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-gray-500"></span>
+            </span>
+            Checking…
+          </div>
         </li>
       </ul>
     </div>
   </nav>
 
 
+  <main>
   <!-- ═══════════════════ FIXED CANVAS BACKGROUND (Apple-style frame sequence) ═══════════════════ -->
   <canvas id="scroll-canvas" class="scroll-canvas-bg" data-frames="/assets/frames/pcb" data-frame-count="64"></canvas>
   <img class="scroll-video-poster" src="/assets/hero/pcb-hero.webp" alt="PCB traces poster" fetchpriority="high" />
@@ -262,7 +290,7 @@
         <!-- TOP-LEFT: Label + Headline -->
         <div class="flex flex-col justify-center" data-scroll-fade data-scroll-start="0" data-scroll-end="0.6">
           <p class="font-mono text-amd-red-text text-sm tracking-widest uppercase mb-3">// Episode 01</p>
-          <h1 class="font-mono font-bold text-4xl sm:text-5xl md:text-5xl lg:text-7xl text-white leading-tight tracking-tight">
+          <h1 class="font-display font-bold text-4xl sm:text-5xl md:text-5xl lg:text-7xl text-white leading-tight tracking-tight">
             The <span class="text-amd-red">Edge</span>
           </h1>
           <p class="mt-4 text-gray-300 max-w-md text-lg leading-relaxed">What separates an engineered site from a templated one.</p>
@@ -373,14 +401,14 @@
 
           <div>
             <p class="font-mono text-amd-red-text text-sm tracking-widest uppercase mb-3">// Origin Story</p>
-            <h2 class="font-mono text-2xl sm:text-3xl font-bold text-white mb-4">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-4">
               The <span class="text-amd-red">Gadget Den</span> Legacy
             </h2>
             <p class="text-gray-400 leading-relaxed mb-4">
-              Before AjayaDesign, I founded <span class="text-white font-medium">Gadget Den</span> in <span class="text-white font-medium">Austin, Texas</span> — a hardware repair and tech solutions shop where I learned that reliability isn't a feature, it's the foundation.
+              Before AjayaDesign, our founder launched <span class="text-white font-medium">Gadget Den</span> in <span class="text-white font-medium">Austin, Texas</span> — a hardware repair and tech solutions shop where we learned that reliability isn't a feature, it's the foundation.
             </p>
             <p class="text-gray-400 leading-relaxed">
-              That same <span class="text-electric-blue font-medium">hardware-level precision</span> now drives every site I build. Circuit boards taught me that every connection matters — and so does every line of code, every meta tag, every millisecond of load time.
+              That same <span class="text-electric-blue font-medium">hardware-level precision</span> now drives every site we build. Circuit boards taught us that every connection matters — and so does every line of code, every meta tag, every millisecond of load time.
             </p>
 
             <div class="mt-8 flex flex-wrap gap-3 font-mono text-xs">
@@ -402,7 +430,7 @@
     <div class="max-w-5xl mx-auto px-6">
       <div class="reveal text-center mb-16">
         <p class="font-mono text-amd-red-text text-sm tracking-widest uppercase mb-3">// Automated Pipeline</p>
-        <h2 class="font-mono text-3xl sm:text-4xl font-bold text-white">How Your Site <span class="text-amd-red">Gets Built</span></h2>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">How Your Site <span class="text-amd-red">Gets Built</span></h2>
         <p class="mt-4 text-gray-400 max-w-xl mx-auto">An 8-phase build pipeline — from intake form to live URL — engineered for speed and zero-defect launches.</p>
       </div>
 
@@ -420,7 +448,7 @@
             <span class="w-8 h-8 flex items-center justify-center rounded-full bg-electric-blue/10 border border-electric-blue/30 font-mono text-xs font-bold text-electric-blue">02</span>
             <h3 class="font-mono text-sm font-bold text-white">Creative Direction</h3>
           </div>
-          <p class="text-gray-400 text-xs leading-relaxed">I craft a creative brief — tone, color palette, hero copy, CTAs — tailored to your niche and audience.</p>
+          <p class="text-gray-400 text-xs leading-relaxed">We craft a creative brief — tone, color palette, hero copy, CTAs — tailored to your niche and audience.</p>
         </div>
 
         <div class="reveal group p-5 rounded-xl bg-surface-card border border-border-dim hover:border-amd-red/40 transition-all duration-300">
@@ -460,7 +488,7 @@
             <span class="w-8 h-8 flex items-center justify-center rounded-full bg-amd-red/10 border border-amd-red/30 font-mono text-xs font-bold text-amd-red-text">07</span>
             <h3 class="font-mono text-sm font-bold text-white">Portfolio Inject</h3>
           </div>
-          <p class="text-gray-400 text-xs leading-relaxed">Your site automatically appears in my portfolio — with a live screenshot, not a placeholder emoji.</p>
+          <p class="text-gray-400 text-xs leading-relaxed">Your site automatically appears in our portfolio — with a live screenshot, not a placeholder emoji.</p>
         </div>
 
         <div class="reveal group p-5 rounded-xl bg-surface-card border border-border-dim hover:border-electric-blue/40 transition-all duration-300">
@@ -487,7 +515,7 @@
   <section class="content-over-video py-24 sm:py-32">
     <div class="max-w-3xl mx-auto px-6 text-center">
       <div class="reveal">
-        <h2 class="font-mono text-3xl sm:text-4xl font-bold text-white mb-4">See It <span class="text-amd-red">In Action</span></h2>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-4">See It <span class="text-amd-red">In Action</span></h2>
         <p class="text-gray-400 max-w-lg mx-auto mb-10">29+ live sites built with this exact methodology. Browse them all.</p>
         <a href="/works/" class="inline-flex items-center gap-3 px-8 py-4 bg-amd-red-btn text-white font-mono font-semibold rounded hover:bg-red-800 transition-all hover:shadow-lg hover:shadow-amd-red/20">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
@@ -499,6 +527,8 @@
 
 
   <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  </main>
+
   <footer class="content-over-video border-t border-border-dim py-12">
     <div class="max-w-6xl mx-auto px-6">
       <div class="flex flex-col md:flex-row items-center justify-between gap-6">

@@ -5,6 +5,7 @@ const AxeBuilder = require('@axe-core/playwright').default;
 /* ═══════ AjayaDesign-owned pages ONLY ═══════ */
 const CORE_PAGES = [
   { path: '/', name: 'Homepage' },
+  { path: '/web/', name: 'Web Redesign' },
   { path: '/about/', name: 'About' },
   { path: '/contact/', name: 'Contact' },
   { path: '/works/', name: 'Works' },

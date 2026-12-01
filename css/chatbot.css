@@ -1,10 +1,10 @@
 /* ═══════════════════ CHATBOT WIDGET ═══════════════════ */
-.chatbot-fab{position:fixed;bottom:24px;right:24px;z-index:9998;width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#ED1C24,#00D4FF);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 24px rgba(237,28,36,.35);transition:transform .3s,box-shadow .3s}
-.chatbot-fab:hover{transform:scale(1.08);box-shadow:0 6px 32px rgba(0,212,255,.4)}
-.chatbot-fab svg{width:28px;height:28px;fill:#fff;transition:transform .3s}
+.chatbot-fab{position:fixed;bottom:24px;right:24px;z-index:9998;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#1a1a24,#0f0f17);border:1px solid rgba(255,107,107,.45);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(0,0,0,.55);transition:transform .25s,box-shadow .25s,border-color .25s}
+.chatbot-fab:hover{transform:scale(1.06);border-color:rgba(255,107,107,.8);box-shadow:0 10px 32px rgba(217,25,32,.25)}
+.chatbot-fab svg{width:24px;height:24px;fill:#fff;transition:transform .3s}
 .chatbot-fab.open svg{transform:rotate(90deg)}
-.chatbot-fab::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(0,212,255,.5);animation:cb-pulse 2s infinite}
-@keyframes cb-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0;transform:scale(1.4)}}
+.chatbot-fab::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(255,107,107,.35);animation:cb-pulse 3s infinite}
+@keyframes cb-pulse{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:0;transform:scale(1.25)}}
 .chatbot-fab.open::after{display:none}
 
 .chatbot-panel{position:fixed;bottom:96px;right:24px;z-index:9999;width:380px;max-height:520px;background:#12121a;border:1px solid rgba(255,255,255,.08);border-radius:16px;display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(16px) scale(.95);pointer-events:none;transition:opacity .3s,transform .3s;box-shadow:0 12px 48px rgba(0,0,0,.6)}
@@ -74,8 +74,9 @@
 .exit-form button:hover{opacity:.9}
 .exit-success{color:#00D4FF;font-size:14px;font-weight:600}
 
-@media(max-width:480px){
+@media(max-width:640px){
   .chatbot-panel{bottom:0;right:0;left:0;width:100%;max-height:75vh;border-radius:16px 16px 0 0}
-  .chatbot-fab{bottom:16px;right:16px;width:52px;height:52px}
+  .chatbot-fab{bottom:14px;right:14px;width:48px;height:48px}
+  .chatbot-fab svg{width:22px;height:22px}
   .exit-modal{padding:28px 20px}
 }

@@ -133,31 +133,38 @@
   <!-- ═══════════════════ NAV ═══════════════════ -->
   <nav id="navbar" class="fixed top-0 inset-x-0 z-50 bg-surface/80 backdrop-blur-lg border-b border-border-dim transition-all duration-300">
     <div class="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
+      <!-- Logo -->
       <a href="/" class="flex items-center gap-2 group">
         <span class="inline-block w-3 h-3 rounded-full bg-amd-red animate-pulse-glow"></span>
         <span class="font-mono font-bold text-white text-lg tracking-tight">Ajaya<span class="text-amd-red-text">Design</span></span>
       </a>
-      <ul class="hidden md:flex items-center gap-8 text-sm font-medium">
-        <li><a href="/ai-automation/" class="nav-link hover:text-amd-red transition-colors font-semibold text-electric-blue">AI Automation</a></li>
-        <li><a href="/works/" class="nav-link hover:text-amd-red transition-colors">Works</a></li>
-        <li><a href="/blog/" class="nav-link hover:text-amd-red transition-colors">Blog</a></li>
-        <li><a href="/contact/" class="nav-link hover:text-amd-red transition-colors">Contact</a></li>
+
+      <!-- Desktop Links -->
+      <ul class="hidden md:flex items-center gap-7 text-sm font-medium">
+        <li><a href="https://ai.ajayadesign.com/" class="nav-link hover:text-amd-red-text transition-colors font-semibold text-electric-blue">AI Agents</a></li>
+        <li><a href="https://web.ajayadesign.com/" class="nav-link hover:text-amd-red-text transition-colors">Web</a></li>
+        <li><a href="https://3d-print.ajayadesign.com/" class="nav-link hover:text-amd-red-text transition-colors">3D Print</a></li>
+        <li><a href="https://drones.ajayadesign.com/" target="_blank" rel="noopener noreferrer" class="nav-link hover:text-amd-red-text transition-colors">Drones ↗</a></li>
         <li class="relative group">
-          <button class="nav-link hover:text-amd-red transition-colors flex items-center gap-1" aria-label="More navigation options">More <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+          <button class="nav-link hover:text-amd-red-text transition-colors flex items-center gap-1" aria-label="More navigation options">More <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
           <ul class="absolute top-full right-0 mt-2 w-48 bg-surface-card border border-border-dim rounded-lg py-2 shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-            <li><a href="/edge/" class="block px-4 py-2 text-sm hover:text-amd-red hover:bg-surface-alt transition-colors">The Edge</a></li>
-            <li><a href="/grader/" class="block px-4 py-2 text-sm hover:text-amd-red hover:bg-surface-alt transition-colors">Grader</a></li>
-            <li><a href="/3D-print/" class="block px-4 py-2 text-sm hover:text-amd-red hover:bg-surface-alt transition-colors">3D Academy</a></li>
-            <li><a href="/tools/roi-calculator.html" class="block px-4 py-2 text-sm hover:text-amd-red hover:bg-surface-alt transition-colors">ROI Calculator</a></li>
-            <li><a href="/free-audit/" class="block px-4 py-2 text-sm text-green-400 hover:text-amd-red hover:bg-surface-alt transition-colors">Free Audit</a></li>
+            <li><a href="/works/" class="nav-link block px-4 py-2 text-sm hover:text-amd-red-text hover:bg-surface-alt transition-colors">Works (29+)</a></li>
+            <li><a href="/edge/" class="nav-link block px-4 py-2 text-sm hover:text-amd-red-text hover:bg-surface-alt transition-colors">The Edge</a></li>
+            <li><a href="/blog/" class="nav-link block px-4 py-2 text-sm hover:text-amd-red-text hover:bg-surface-alt transition-colors">Blog</a></li>
+            <li><a href="/grader/" class="nav-link block px-4 py-2 text-sm hover:text-amd-red-text hover:bg-surface-alt transition-colors">Website Grader</a></li>
+            <li><a href="/free-audit/" class="nav-link block px-4 py-2 text-sm text-green-400 hover:text-amd-red-text hover:bg-surface-alt transition-colors">Free Audit</a></li>
+            <li><a href="/about/" class="nav-link block px-4 py-2 text-sm hover:text-amd-red-text hover:bg-surface-alt transition-colors">About</a></li>
+            <li><a href="/contact/" class="nav-link block px-4 py-2 text-sm hover:text-amd-red-text hover:bg-surface-alt transition-colors">Contact</a></li>
           </ul>
         </li>
         <li>
-          <a href="#claim" class="inline-flex items-center gap-2 px-5 py-2 bg-amd-red-btn text-white rounded font-mono text-sm hover:bg-red-800 transition-colors">
-            Claim Your Spot
+          <a href="/contact/" class="inline-flex items-center gap-2 px-5 py-2 bg-amd-red-btn text-white rounded font-mono text-sm hover:bg-red-800 transition-colors">
+            Start Free
           </a>
         </li>
       </ul>
+
+      <!-- Mobile Menu Button -->
       <button id="mobile-menu-btn" class="relative z-10 md:hidden text-gray-400 hover:text-white" aria-label="Toggle menu">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
@@ -165,24 +172,35 @@
         </svg>
       </button>
     </div>
+
+    <!-- Mobile Menu -->
     <div id="mobile-menu" class="hidden md:hidden border-t border-border-dim bg-surface/95 backdrop-blur-lg">
       <ul class="flex flex-col gap-1 px-6 py-4 text-sm font-medium">
-        <li><a href="/ai-automation/" class="nav-link block py-2 hover:text-amd-red transition-colors font-semibold text-electric-blue">AI Automation</a></li>
-        <li><a href="/works/" class="nav-link block py-2 hover:text-amd-red transition-colors">Works</a></li>
-        <li><a href="/blog/" class="nav-link block py-2 hover:text-amd-red transition-colors">Blog</a></li>
-        <li><a href="/contact/" class="nav-link block py-2 hover:text-amd-red transition-colors">Contact</a></li>
-        <li class="pt-2 border-t border-border-dim mt-2"><p class="text-xs text-gray-400 font-mono py-1">More</p></li>
-        <li><a href="/edge/" class="nav-link block py-2 hover:text-amd-red transition-colors">The Edge</a></li>
-        <li><a href="/grader/" class="nav-link block py-2 hover:text-amd-red transition-colors">Grader</a></li>
-        <li><a href="/3D-print/" class="nav-link block py-2 hover:text-amd-red transition-colors">3D Academy</a></li>
-        <li><a href="/tools/roi-calculator.html" class="nav-link block py-2 hover:text-amd-red transition-colors">ROI Calculator</a></li>
-        <li><a href="/free-audit/" class="nav-link block py-2 hover:text-amd-red transition-colors font-semibold text-green-400">Free Audit</a></li>
-        <li class="pt-2"><a href="#claim" class="block text-center px-5 py-2 bg-amd-red-btn text-white rounded font-mono text-sm hover:bg-red-800 transition-colors">Claim Your Spot</a></li>
+        <li><a href="https://ai.ajayadesign.com/" class="nav-link block py-2 hover:text-amd-red-text transition-colors font-semibold text-electric-blue">AI Agents</a></li>
+        <li><a href="https://web.ajayadesign.com/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">Web</a></li>
+        <li><a href="https://3d-print.ajayadesign.com/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">3D Print</a></li>
+        <li><a href="https://drones.ajayadesign.com/" target="_blank" rel="noopener noreferrer" class="nav-link block py-2 hover:text-amd-red-text transition-colors">Drones ↗</a></li>
+        <li class="pt-2 border-t border-border-dim mt-2">
+          <p class="text-xs text-gray-400 font-mono py-1">More</p>
+        </li>
+        <li><a href="/works/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">Works (29+)</a></li>
+        <li><a href="/edge/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">The Edge</a></li>
+        <li><a href="/blog/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">Blog</a></li>
+        <li><a href="/grader/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">Website Grader</a></li>
+        <li><a href="/free-audit/" class="nav-link block py-2 hover:text-amd-red-text transition-colors font-semibold text-green-400">Free Audit</a></li>
+        <li><a href="/about/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">About</a></li>
+        <li><a href="/contact/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">Contact</a></li>
+        <li class="pt-2">
+          <a href="/contact/" class="block text-center px-5 py-2 bg-amd-red-btn text-white rounded font-mono text-sm hover:bg-red-800 transition-colors">
+            Start Free
+          </a>
+        </li>
       </ul>
     </div>
   </nav>
 
 
+  <main>
   <!-- ═══════════════════ HERO — THE CHALLENGE ═══════════════════ -->
   <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
     <!-- Radial glow -->
@@ -195,7 +213,7 @@
         <span id="spots-left">3</span> spots left this week
       </div>
 
-      <h1 class="font-mono font-black text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white leading-tight tracking-tight mb-6">
+      <h1 class="font-display font-black text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-white leading-tight tracking-tight mb-6">
         Your Website.<br/>
         <span class="text-amd-red">Built in 24 Hours.</span>
       </h1>
@@ -208,17 +226,17 @@
       <div class="flex items-center justify-center gap-4 sm:gap-6 mb-10">
         <div class="bg-surface-card border border-border-dim rounded-xl p-3 sm:p-4 min-w-[70px] sm:min-w-[80px]">
           <p id="cd-hours" class="font-mono text-2xl sm:text-3xl font-bold text-white countdown-number">24</p>
-          <p class="text-[10px] sm:text-xs text-gray-400 font-mono mt-1">HOURS</p>
+          <p class="text-xs text-gray-400 font-mono mt-1">HOURS</p>
         </div>
         <span class="text-2xl text-amd-red font-bold">:</span>
         <div class="bg-surface-card border border-border-dim rounded-xl p-3 sm:p-4 min-w-[70px] sm:min-w-[80px]">
           <p id="cd-minutes" class="font-mono text-2xl sm:text-3xl font-bold text-white countdown-number">00</p>
-          <p class="text-[10px] sm:text-xs text-gray-400 font-mono mt-1">MINUTES</p>
+          <p class="text-xs text-gray-400 font-mono mt-1">MINUTES</p>
         </div>
         <span class="text-2xl text-amd-red font-bold">:</span>
         <div class="bg-surface-card border border-border-dim rounded-xl p-3 sm:p-4 min-w-[70px] sm:min-w-[80px]">
           <p id="cd-seconds" class="font-mono text-2xl sm:text-3xl font-bold text-electric-blue countdown-number">00</p>
-          <p class="text-[10px] sm:text-xs text-gray-400 font-mono mt-1">SECONDS</p>
+          <p class="text-xs text-gray-400 font-mono mt-1">SECONDS</p>
         </div>
       </div>
 
@@ -247,14 +265,14 @@
     <div class="max-w-4xl mx-auto px-4 sm:px-6">
       <div class="text-center mb-16">
         <p class="font-mono text-amd-red-text text-xs tracking-widest uppercase mb-3">// The 24-Hour Protocol</p>
-        <h2 class="font-mono text-2xl sm:text-3xl md:text-4xl font-bold text-white">From Zero to Live in One Day</h2>
+        <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-white">From Zero to Live in One Day</h2>
       </div>
 
       <div class="space-y-0">
         <!-- Hour 0 -->
         <div class="flex gap-4 sm:gap-6">
           <div class="flex flex-col items-center">
-            <div class="w-12 h-12 rounded-full bg-amd-red/20 border-2 border-amd-red flex items-center justify-center text-amd-red font-mono font-bold text-sm shrink-0">0h</div>
+            <div class="w-12 h-12 rounded-full bg-amd-red/20 border-2 border-amd-red flex items-center justify-center text-amd-red-text font-mono font-bold text-sm shrink-0">0h</div>
             <div class="w-0.5 flex-1 bg-gradient-to-b from-amd-red to-border-dim mt-2"></div>
           </div>
           <div class="pb-10 sm:pb-12">
@@ -331,7 +349,7 @@
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
       <div class="text-center mb-14">
         <p class="font-mono text-electric-blue text-xs tracking-widest uppercase mb-3">// What's Included</p>
-        <h2 class="font-mono text-2xl sm:text-3xl font-bold text-white">Everything You Need. Nothing You Don't.</h2>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Everything You Need. Nothing You Don't.</h2>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
@@ -388,7 +406,7 @@
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
       <div class="text-center mb-14">
         <p class="font-mono text-amd-red-text text-xs tracking-widest uppercase mb-3">// Recent 24hr Builds</p>
-        <h2 class="font-mono text-2xl sm:text-3xl font-bold text-white">We've Done This Before</h2>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">We've Done This Before</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -396,7 +414,7 @@
           <div class="h-32 bg-gradient-to-br from-amd-red/20 to-surface-alt flex items-center justify-center text-4xl">🍽️</div>
           <div class="p-5">
             <div class="flex items-center gap-2 mb-2">
-              <span class="px-2 py-0.5 rounded-full bg-green-400/10 text-green-400 text-[10px] font-mono">DELIVERED 18h</span>
+              <span class="px-2 py-0.5 rounded-full bg-green-400/10 text-green-400 text-xs font-mono">DELIVERED 18h</span>
             </div>
             <h3 class="font-mono font-bold text-white text-sm mb-1">Tico's Tacos</h3>
             <p class="text-gray-400 text-xs mb-3">Restaurant · Austin, TX</p>
@@ -412,7 +430,7 @@
           <div class="h-32 bg-gradient-to-br from-electric-blue/20 to-surface-alt flex items-center justify-center text-4xl">📸</div>
           <div class="p-5">
             <div class="flex items-center gap-2 mb-2">
-              <span class="px-2 py-0.5 rounded-full bg-green-400/10 text-green-400 text-[10px] font-mono">DELIVERED 21h</span>
+              <span class="px-2 py-0.5 rounded-full bg-green-400/10 text-green-400 text-xs font-mono">DELIVERED 21h</span>
             </div>
             <h3 class="font-mono font-bold text-white text-sm mb-1">Flicks by Riri</h3>
             <p class="text-gray-400 text-xs mb-3">Photography · Austin, TX</p>
@@ -428,7 +446,7 @@
           <div class="h-32 bg-gradient-to-br from-green-400/20 to-surface-alt flex items-center justify-center text-4xl">🔧</div>
           <div class="p-5">
             <div class="flex items-center gap-2 mb-2">
-              <span class="px-2 py-0.5 rounded-full bg-green-400/10 text-green-400 text-[10px] font-mono">DELIVERED 22h</span>
+              <span class="px-2 py-0.5 rounded-full bg-green-400/10 text-green-400 text-xs font-mono">DELIVERED 22h</span>
             </div>
             <h3 class="font-mono font-bold text-white text-sm mb-1">Apex Auto</h3>
             <p class="text-gray-400 text-xs mb-3">Auto Repair · Round Rock, TX</p>
@@ -453,7 +471,7 @@
     <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
       <div class="bg-surface-card border-2 border-amd-red/30 rounded-2xl p-8 sm:p-12 urgency-border">
         <span class="text-5xl mb-6 block">🛡️</span>
-        <h2 class="font-mono text-2xl sm:text-3xl font-bold text-white mb-4">The 24-Hour Guarantee</h2>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-4">The 24-Hour Guarantee</h2>
         <p class="text-gray-300 text-base leading-relaxed mb-6">
           If your website isn't live within 24 hours of our kickoff call — <span class="text-amd-red-text font-bold">you pay nothing</span>. Zero risk. We eat the cost if we're late. That's how confident we are.
         </p>
@@ -472,7 +490,7 @@
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
       <div class="text-center mb-12">
         <p class="font-mono text-gray-400 text-xs tracking-widest uppercase mb-3">// FAQ</p>
-        <h2 class="font-mono text-2xl sm:text-3xl font-bold text-white">Common Questions</h2>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">Common Questions</h2>
       </div>
 
       <div class="space-y-3">
@@ -541,7 +559,7 @@
     <div class="max-w-2xl mx-auto px-4 sm:px-6">
       <div class="text-center mb-10">
         <p class="font-mono text-amd-red-text text-xs tracking-widest uppercase mb-3">// Limited Spots</p>
-        <h2 class="font-mono text-2xl sm:text-3xl font-bold text-white mb-4">Ready to Get Your Site Built?</h2>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-4">Ready to Get Your Site Built?</h2>
         <p class="text-gray-400 text-sm">We take <span class="text-white font-semibold">3 projects per week</span> to ensure quality. Fill this out and we'll call you within 2 hours.</p>
       </div>
 
@@ -569,8 +587,8 @@
         </div>
 
         <div>
-          <label class="block text-xs font-mono text-gray-400 mb-1.5">What type of business?</label>
-          <select name="industry" class="w-full px-4 py-3 bg-surface-card border border-border-dim rounded-lg text-white text-sm font-mono focus:outline-none focus:border-amd-red transition-colors">
+          <label for="claim-industry" class="block text-xs font-mono text-gray-400 mb-1.5">What type of business?</label>
+          <select id="claim-industry" name="industry" class="w-full px-4 py-3 bg-surface-card border border-border-dim rounded-lg text-white text-sm font-mono focus:outline-none focus:border-amd-red transition-colors">
             <option value="">Select...</option>
             <option>Restaurant / Food & Beverage</option>
             <option>Law Firm / Legal</option>
@@ -615,6 +633,8 @@
 
 
   <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  </main>
+
   <footer class="content-over-video border-t border-border-dim py-12">
     <div class="max-w-6xl mx-auto px-6">
       <div class="flex flex-col md:flex-row items-center justify-between gap-6">

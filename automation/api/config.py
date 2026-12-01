@@ -105,6 +105,12 @@ class Settings(BaseSettings):
     # Stripe
     stripe_secret_key: str = Field(default="", description="Stripe secret key (sk_live_ or sk_test_)")
     stripe_webhook_secret: str = Field(default="", description="Stripe webhook signing secret (whsec_)")
+    payment_admin_token: str = Field(default="", description="Shared secret required to create payment links")
+    payment_alert_email: str = Field(default="", description="Comma-separated recipients for payment-completed alerts")
+    sanz_firebase_db_url: str = Field(
+        default="https://sanz-the-nanny-default-rtdb.firebaseio.com",
+        description="Sanz-the-Nanny Firebase RTDB URL (for payment-link paid events)",
+    )
 
     model_config = {"env_file": ".env", "env_file_encoding": "utf-8", "extra": "ignore"}
 

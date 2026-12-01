@@ -1953,6 +1953,10 @@ app.include_router(mass_router, prefix="/api/v1")
 from api.routes.agents import router as agents_router
 app.include_router(agents_router, prefix="/api/v1")
 
+# Stripe payment-link generator (client admin panels)
+from api.routes.payments import payments_router
+app.include_router(payments_router, prefix="/api/v1")
+
 
 # ── Stripe Webhook Endpoint ──
 from fastapi import Request as FastAPIRequest

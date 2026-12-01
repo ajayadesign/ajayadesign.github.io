@@ -15,5 +15,7 @@ Disallow: /tests/
 # Report pages (internal analytics)
 Disallow: /*report.html
 Disallow: /index.html.bak
+Disallow: /index-old.html
+Disallow: /scripts/
 
 Sitemap: https://ajayadesign.com/sitemap.xml

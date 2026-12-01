@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Industries We Serve — Web Design for Every Business | AjayaDesign</title>
-  <meta name="description" content="AjayaDesign builds high-performance websites and AI automation for restaurants, fitness studios, dental offices, law firms, auto shops, and real estate agencies. Web design + AI chatbots, booking bots, and lead capture." />
-  <meta name="keywords" content="web design for restaurants, fitness website design, dental website, law firm website, auto shop website, real estate website" />
+  <meta name="description" content="AjayaDesign builds high-performance websites and AI automation for restaurants, gyms, dental offices, law firms, contractors, salons, churches, and real estate agents in Austin, TX." />
+  <meta name="keywords" content="web design for restaurants, fitness website design, dental website, law firm website, contractor website, salon website, church website, real estate website, Austin TX" />
   <meta name="author" content="AJ Dahal" />
   <meta name="robots" content="index, follow" />
 
@@ -15,7 +15,7 @@
   <link rel="canonical" href="https://ajayadesign.com/industries/" />
 
   <meta property="og:title" content="Industries We Serve — Web Design for Every Business" />
-  <meta property="og:description" content="High-performance websites built for restaurants, fitness, dental, legal, auto, and real estate businesses." />
+  <meta property="og:description" content="High-performance websites built for restaurants, fitness, dental, legal, contractors, salons, churches, and real estate businesses in Austin." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ajayadesign.com/industries/" />
   <meta property="og:site_name" content="AjayaDesign" />
@@ -34,22 +34,92 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/css/styles.css" />
   <link rel="stylesheet" href="/css/chatbot.css">
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-08QNJSTGZ2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-08QNJSTGZ2');
+  </script>
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "w3y2kvyq37");
+  </script>
 </head>
 <body class="bg-surface text-gray-200 font-sans antialiased">
 
   <!-- Nav -->
-  <nav class="fixed top-0 inset-x-0 z-50 bg-surface/80 backdrop-blur-lg border-b border-border-dim">
-    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="/" class="text-xl font-bold text-white tracking-tight">Ajaya<span class="text-amd-red">Design</span></a>
-      <ul class="hidden md:flex items-center gap-8 text-sm font-medium">
-        <li><a href="/edge/" class="hover:text-amd-red transition-colors">The Edge</a></li>
-        <li><a href="/ai-automation/" class="hover:text-amd-red transition-colors font-semibold text-electric-blue">AI Automation</a></li>
-        <li><a href="/works/" class="hover:text-amd-red transition-colors">Works</a></li>
-        <li><a href="/grader/" class="hover:text-amd-red transition-colors">Grader</a></li>
-        <li><a href="/blog/" class="hover:text-amd-red transition-colors">Blog</a></li>
-        <li><a href="/industries/" class="text-amd-red">Industries</a></li>
-        <li><a href="/contact/" class="hover:text-amd-red transition-colors">Contact</a></li>
-        <li><a href="/free-audit/" class="hover:text-amd-red transition-colors font-semibold text-green-400">Free Audit</a></li>
+  <nav id="navbar" class="fixed top-0 inset-x-0 z-50 bg-surface/80 backdrop-blur-lg border-b border-border-dim transition-all duration-300">
+    <div class="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-2 group">
+        <span class="inline-block w-3 h-3 rounded-full bg-amd-red animate-pulse-glow"></span>
+        <span class="font-mono font-bold text-white text-lg tracking-tight">Ajaya<span class="text-amd-red-text">Design</span></span>
+      </a>
+
+      <!-- Desktop Links -->
+      <ul class="hidden md:flex items-center gap-7 text-sm font-medium">
+        <li><a href="https://ai.ajayadesign.com/" class="nav-link hover:text-amd-red-text transition-colors font-semibold text-electric-blue">AI Agents</a></li>
+        <li><a href="https://web.ajayadesign.com/" class="nav-link hover:text-amd-red-text transition-colors">Web</a></li>
+        <li><a href="https://3d-print.ajayadesign.com/" class="nav-link hover:text-amd-red-text transition-colors">3D Print</a></li>
+        <li><a href="https://drones.ajayadesign.com/" target="_blank" rel="noopener noreferrer" class="nav-link hover:text-amd-red-text transition-colors">Drones ↗</a></li>
+        <li class="relative group">
+          <button class="nav-link hover:text-amd-red-text transition-colors flex items-center gap-1" aria-label="More navigation options">More <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+          <ul class="absolute top-full right-0 mt-2 w-48 bg-surface-card border border-border-dim rounded-lg py-2 shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+            <li><a href="/works/" class="nav-link block px-4 py-2 text-sm hover:text-amd-red-text hover:bg-surface-alt transition-colors">Works (29+)</a></li>
+            <li><a href="/edge/" class="nav-link block px-4 py-2 text-sm hover:text-amd-red-text hover:bg-surface-alt transition-colors">The Edge</a></li>
+            <li><a href="/blog/" class="nav-link block px-4 py-2 text-sm hover:text-amd-red-text hover:bg-surface-alt transition-colors">Blog</a></li>
+            <li><a href="/grader/" class="nav-link block px-4 py-2 text-sm hover:text-amd-red-text hover:bg-surface-alt transition-colors">Website Grader</a></li>
+            <li><a href="/free-audit/" class="nav-link block px-4 py-2 text-sm text-green-400 hover:text-amd-red-text hover:bg-surface-alt transition-colors">Free Audit</a></li>
+            <li><a href="/about/" class="nav-link block px-4 py-2 text-sm hover:text-amd-red-text hover:bg-surface-alt transition-colors">About</a></li>
+            <li><a href="/contact/" class="nav-link block px-4 py-2 text-sm hover:text-amd-red-text hover:bg-surface-alt transition-colors">Contact</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="/contact/" class="inline-flex items-center gap-2 px-5 py-2 bg-amd-red-btn text-white rounded font-mono text-sm hover:bg-red-800 transition-colors">
+            Start Free
+          </a>
+        </li>
+      </ul>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="relative z-10 md:hidden text-gray-400 hover:text-white" aria-label="Toggle menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          <path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-border-dim bg-surface/95 backdrop-blur-lg">
+      <ul class="flex flex-col gap-1 px-6 py-4 text-sm font-medium">
+        <li><a href="https://ai.ajayadesign.com/" class="nav-link block py-2 hover:text-amd-red-text transition-colors font-semibold text-electric-blue">AI Agents</a></li>
+        <li><a href="https://web.ajayadesign.com/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">Web</a></li>
+        <li><a href="https://3d-print.ajayadesign.com/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">3D Print</a></li>
+        <li><a href="https://drones.ajayadesign.com/" target="_blank" rel="noopener noreferrer" class="nav-link block py-2 hover:text-amd-red-text transition-colors">Drones ↗</a></li>
+        <li class="pt-2 border-t border-border-dim mt-2">
+          <p class="text-xs text-gray-400 font-mono py-1">More</p>
+        </li>
+        <li><a href="/works/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">Works (29+)</a></li>
+        <li><a href="/edge/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">The Edge</a></li>
+        <li><a href="/blog/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">Blog</a></li>
+        <li><a href="/grader/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">Website Grader</a></li>
+        <li><a href="/free-audit/" class="nav-link block py-2 hover:text-amd-red-text transition-colors font-semibold text-green-400">Free Audit</a></li>
+        <li><a href="/about/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">About</a></li>
+        <li><a href="/contact/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">Contact</a></li>
+        <li class="pt-2">
+          <a href="/contact/" class="block text-center px-5 py-2 bg-amd-red-btn text-white rounded font-mono text-sm hover:bg-red-800 transition-colors">
+            Start Free
+          </a>
+        </li>
       </ul>
     </div>
   </nav>
@@ -68,174 +138,108 @@
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
 
       <!-- Restaurant -->
-      <div class="bg-surface-card border border-border-dim rounded-2xl p-8 hover:border-amd-red/40 transition-all duration-300" id="restaurant">
+      <a href="/industries/restaurants/" class="group block bg-surface-card border border-border-dim rounded-2xl p-8 hover:border-amd-red/40 transition-all duration-300">
         <div class="text-5xl mb-5">🍽️</div>
         <h2 class="text-xl font-bold text-white mb-3">Restaurants & Food</h2>
-        <p class="text-gray-400 text-sm leading-relaxed mb-4">Online menus, reservation integration, Google Maps presence, and mobile-first ordering. Stop losing customers to competitors with better websites.</p>
-        <ul class="text-sm text-gray-400 space-y-2 mb-6">
+        <p class="text-gray-400 text-sm leading-relaxed mb-4">Online menus, ordering systems, reservation booking & Google Business integration.</p>
+        <ul class="text-sm text-gray-300 space-y-2 mb-6">
           <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Interactive menus with photos & pricing</li>
           <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Online ordering & reservation links</li>
           <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Google Business Profile optimization</li>
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Event calendars & catering pages</li>
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Under 1.5s load time on mobile</li>
         </ul>
-        <div class="mt-4 pt-4 border-t border-border-dim">
-          <span class="inline-block px-2.5 py-1 bg-electric-blue/10 text-electric-blue text-xs font-mono font-bold rounded-full mb-3">🤖 + AI Automation</span>
-          <ul class="text-sm text-gray-400 space-y-2 mb-4">
-            <li class="flex items-start gap-2"><span class="text-electric-blue">⚡</span> AI ordering & menu assistant</li>
-            <li class="flex items-start gap-2"><span class="text-electric-blue">⚡</span> Reservation & waitlist bot</li>
-          </ul>
-          <a href="/demo/ai-restaurant/" class="text-sm font-semibold text-electric-blue hover:underline">Try AI restaurant demo →</a>
-        </div>
-        <a href="/free-audit/" class="text-sm font-semibold text-amd-red-text hover:underline mt-3 inline-block">Get a free restaurant audit →</a>
-      </div>
-
-      <!-- Fitness -->
-      <div class="bg-surface-card border border-border-dim rounded-2xl p-8 hover:border-amd-red/40 transition-all duration-300" id="fitness">
-        <div class="text-5xl mb-5">💪</div>
-        <h2 class="text-xl font-bold text-white mb-3">Fitness & Wellness</h2>
-        <p class="text-gray-400 text-sm leading-relaxed mb-4">Gyms, CrossFit boxes, yoga studios, personal trainers, and pilates — built to convert visitors into members with class schedules and trial CTAs.</p>
-        <ul class="text-sm text-gray-400 space-y-2 mb-6">
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Class schedules & booking integration</li>
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Trainer bios & certification showcase</li>
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> "First class free" conversion funnels</li>
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Transformation galleries & testimonials</li>
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Mindbody / Wodify / Zen Planner links</li>
-        </ul>
-        <div class="mt-4 pt-4 border-t border-border-dim">
-          <span class="inline-block px-2.5 py-1 bg-electric-blue/10 text-electric-blue text-xs font-mono font-bold rounded-full mb-3">🤖 + AI Automation</span>
-          <ul class="text-sm text-gray-400 space-y-2 mb-4">
-            <li class="flex items-start gap-2"><span class="text-electric-blue">⚡</span> AI class booking & scheduling</li>
-            <li class="flex items-start gap-2"><span class="text-electric-blue">⚡</span> Member management & reminders</li>
-          </ul>
-        </div>
-        <a href="/free-audit/" class="text-sm font-semibold text-amd-red-text hover:underline">Get a free fitness audit →</a>
-      </div>
-
-      <!-- Dental -->
-      <div class="bg-surface-card border border-border-dim rounded-2xl p-8 hover:border-amd-red/40 transition-all duration-300" id="dental">
-        <div class="text-5xl mb-5">🦷</div>
-        <h2 class="text-xl font-bold text-white mb-3">Dental Practices</h2>
-        <p class="text-gray-400 text-sm leading-relaxed mb-4">New patient acquisition, insurance information, and online booking — all optimized for "dentist near me" searches that drive your business.</p>
-        <ul class="text-sm text-gray-400 space-y-2 mb-6">
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> New patient forms & online booking</li>
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Service pages optimized for local SEO</li>
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Insurance & payment information</li>
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Before/after galleries</li>
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> HIPAA-aware design best practices</li>
-        </ul>
-        <div class="mt-4 pt-4 border-t border-border-dim">
-          <span class="inline-block px-2.5 py-1 bg-electric-blue/10 text-electric-blue text-xs font-mono font-bold rounded-full mb-3">🤖 + AI Automation</span>
-          <ul class="text-sm text-gray-400 space-y-2 mb-4">
-            <li class="flex items-start gap-2"><span class="text-electric-blue">⚡</span> AI patient intake & forms</li>
-            <li class="flex items-start gap-2"><span class="text-electric-blue">⚡</span> Appointment booking & reminders</li>
-          </ul>
-          <a href="/demo/ai-medical/" class="text-sm font-semibold text-electric-blue hover:underline">Try AI medical demo →</a>
-        </div>
-        <a href="/free-audit/" class="text-sm font-semibold text-amd-red-text hover:underline mt-3 inline-block">Get a free dental audit →</a>
-      </div>
+        <span class="text-sm font-semibold text-amd-red-text group-hover:underline">Learn more →</span>
+      </a>
 
       <!-- Legal -->
-      <div class="bg-surface-card border border-border-dim rounded-2xl p-8 hover:border-amd-red/40 transition-all duration-300" id="legal">
+      <a href="/industries/legal/" class="group block bg-surface-card border border-border-dim rounded-2xl p-8 hover:border-amd-red/40 transition-all duration-300">
         <div class="text-5xl mb-5">⚖️</div>
         <h2 class="text-xl font-bold text-white mb-3">Law Firms</h2>
-        <p class="text-gray-400 text-sm leading-relaxed mb-4">Authority-building websites that establish trust immediately. Practice area pages, attorney bios, and case results — designed to convert consultations.</p>
-        <ul class="text-sm text-gray-400 space-y-2 mb-6">
+        <p class="text-gray-400 text-sm leading-relaxed mb-4">Authority-building websites with practice area pages, attorney bios & consultation CTAs.</p>
+        <ul class="text-sm text-gray-300 space-y-2 mb-6">
           <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Practice area landing pages</li>
           <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Attorney profiles & credentials</li>
           <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Free consultation CTAs</li>
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Case results & client testimonials</li>
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> ADA-compliant, professional design</li>
         </ul>
-        <div class="mt-4 pt-4 border-t border-border-dim">
-          <span class="inline-block px-2.5 py-1 bg-electric-blue/10 text-electric-blue text-xs font-mono font-bold rounded-full mb-3">🤖 + AI Automation</span>
-          <ul class="text-sm text-gray-400 space-y-2 mb-4">
-            <li class="flex items-start gap-2"><span class="text-electric-blue">⚡</span> AI client intake & lead qualification</li>
-            <li class="flex items-start gap-2"><span class="text-electric-blue">⚡</span> Bilingual support chatbot</li>
-          </ul>
-          <a href="/demo/ai-chatbot/" class="text-sm font-semibold text-electric-blue hover:underline">Try AI chatbot demo →</a>
-        </div>
-        <a href="/free-audit/" class="text-sm font-semibold text-amd-red-text hover:underline mt-3 inline-block">Get a free law firm audit →</a>
-      </div>
+        <span class="text-sm font-semibold text-amd-red-text group-hover:underline">Learn more →</span>
+      </a>
 
-      <!-- Auto -->
-      <div class="bg-surface-card border border-border-dim rounded-2xl p-8 hover:border-amd-red/40 transition-all duration-300" id="auto">
-        <div class="text-5xl mb-5">🔧</div>
-        <h2 class="text-xl font-bold text-white mb-3">Auto & Repair Shops</h2>
-        <p class="text-gray-400 text-sm leading-relaxed mb-4">Service menus, online appointment booking, and trust signals for the customers searching "mechanic near me" right now.</p>
-        <ul class="text-sm text-gray-400 space-y-2 mb-6">
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Service menus with transparent pricing</li>
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Online appointment scheduling</li>
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Google reviews integration</li>
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Vehicle drop-off forms</li>
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> ASE certification & warranty badges</li>
+      <!-- Contractors -->
+      <a href="/industries/contractors/" class="group block bg-surface-card border border-border-dim rounded-2xl p-8 hover:border-amd-red/40 transition-all duration-300">
+        <div class="text-5xl mb-5">🔨</div>
+        <h2 class="text-xl font-bold text-white mb-3">Contractors & Home Services</h2>
+        <p class="text-gray-400 text-sm leading-relaxed mb-4">Service pages, quote request forms, project galleries & trust badges for local trades.</p>
+        <ul class="text-sm text-gray-300 space-y-2 mb-6">
+          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Service area & specialty pages</li>
+          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Online quote request forms</li>
+          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Project galleries & testimonials</li>
         </ul>
-        <div class="mt-4 pt-4 border-t border-border-dim">
-          <span class="inline-block px-2.5 py-1 bg-electric-blue/10 text-electric-blue text-xs font-mono font-bold rounded-full mb-3">🤖 + AI Automation</span>
-          <ul class="text-sm text-gray-400 space-y-2 mb-4">
-            <li class="flex items-start gap-2"><span class="text-electric-blue">⚡</span> AI service booking & instant quotes</li>
-            <li class="flex items-start gap-2"><span class="text-electric-blue">⚡</span> Repair status tracking bot</li>
-          </ul>
-          <a href="/demo/ai-auto-service/" class="text-sm font-semibold text-electric-blue hover:underline">Try AI auto service demo →</a>
-        </div>
-        <a href="/free-audit/" class="text-sm font-semibold text-amd-red-text hover:underline mt-3 inline-block">Get a free auto shop audit →</a>
-      </div>
+        <span class="text-sm font-semibold text-amd-red-text group-hover:underline">Learn more →</span>
+      </a>
 
       <!-- Real Estate -->
-      <div class="bg-surface-card border border-border-dim rounded-2xl p-8 hover:border-amd-red/40 transition-all duration-300" id="real-estate">
+      <a href="/industries/real-estate/" class="group block bg-surface-card border border-border-dim rounded-2xl p-8 hover:border-amd-red/40 transition-all duration-300">
         <div class="text-5xl mb-5">🏠</div>
         <h2 class="text-xl font-bold text-white mb-3">Real Estate</h2>
-        <p class="text-gray-400 text-sm leading-relaxed mb-4">IDX-ready agent sites, property showcases, and lead capture — built to establish you as the local expert and convert browsers into clients.</p>
-        <ul class="text-sm text-gray-400 space-y-2 mb-6">
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Property listing showcases</li>
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Neighborhood & market guides</li>
+        <p class="text-gray-400 text-sm leading-relaxed mb-4">IDX property search, lead capture, neighborhood guides & virtual tour embeds for agents.</p>
+        <ul class="text-sm text-gray-300 space-y-2 mb-6">
+          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> IDX/MLS property search integration</li>
           <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Lead capture & CRM integration</li>
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Agent bio & sold portfolio</li>
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Virtual tour embeds</li>
+          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Neighborhood & market guides</li>
         </ul>
-        <div class="mt-4 pt-4 border-t border-border-dim">
-          <span class="inline-block px-2.5 py-1 bg-electric-blue/10 text-electric-blue text-xs font-mono font-bold rounded-full mb-3">🤖 + AI Automation</span>
-          <ul class="text-sm text-gray-400 space-y-2 mb-4">
-            <li class="flex items-start gap-2"><span class="text-electric-blue">⚡</span> AI lead capture & property matching</li>
-            <li class="flex items-start gap-2"><span class="text-electric-blue">⚡</span> Instant home valuation bot</li>
-          </ul>
-          <a href="/demo/ai-realestate/" class="text-sm font-semibold text-electric-blue hover:underline">Try AI real estate demo →</a>
-        </div>
-        <a href="/free-audit/" class="text-sm font-semibold text-amd-red-text hover:underline mt-3 inline-block">Get a free real estate audit →</a>
-        <a href="/industries/real-estate/" class="block mt-3 text-sm font-semibold text-white hover:text-electric-blue transition">Learn more →</a>
-      </div>
+        <span class="text-sm font-semibold text-amd-red-text group-hover:underline">Learn more →</span>
+      </a>
 
-      <!-- Salon & Spa -->
-      <div class="bg-surface-card border border-border-dim rounded-2xl p-8 hover:border-amd-red/40 transition-all duration-300" id="salons">
+      <!-- Healthcare & Dental -->
+      <a href="/industries/healthcare/" class="group block bg-surface-card border border-border-dim rounded-2xl p-8 hover:border-amd-red/40 transition-all duration-300">
+        <div class="text-5xl mb-5">🏥</div>
+        <h2 class="text-xl font-bold text-white mb-3">Healthcare & Dental</h2>
+        <p class="text-gray-400 text-sm leading-relaxed mb-4">Online patient booking, intake forms, insurance info & HIPAA-aware design for practices.</p>
+        <ul class="text-sm text-gray-300 space-y-2 mb-6">
+          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Online appointment booking</li>
+          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Digital patient intake forms</li>
+          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> HIPAA-aware design best practices</li>
+        </ul>
+        <span class="text-sm font-semibold text-amd-red-text group-hover:underline">Learn more →</span>
+      </a>
+
+      <!-- Fitness -->
+      <a href="/industries/fitness/" class="group block bg-surface-card border border-border-dim rounded-2xl p-8 hover:border-amd-red/40 transition-all duration-300">
+        <div class="text-5xl mb-5">💪</div>
+        <h2 class="text-xl font-bold text-white mb-3">Gyms & Fitness</h2>
+        <p class="text-gray-400 text-sm leading-relaxed mb-4">Class schedules, membership signups, trainer bios & transformation galleries for studios.</p>
+        <ul class="text-sm text-gray-300 space-y-2 mb-6">
+          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Class schedules & booking integration</li>
+          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> "First class free" conversion funnels</li>
+          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Mindbody / Wodify / Zen Planner</li>
+        </ul>
+        <span class="text-sm font-semibold text-amd-red-text group-hover:underline">Learn more →</span>
+      </a>
+
+      <!-- Salons & Spas -->
+      <a href="/industries/salons/" class="group block bg-surface-card border border-border-dim rounded-2xl p-8 hover:border-amd-red/40 transition-all duration-300">
         <div class="text-5xl mb-5">💇</div>
         <h2 class="text-xl font-bold text-white mb-3">Salons & Spas</h2>
-        <p class="text-gray-400 text-sm leading-relaxed mb-4">Online booking, service menus, stylist profiles, and gift cards — everything your beauty business needs to fill every chair.</p>
-        <ul class="text-sm text-gray-400 space-y-2 mb-6">
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Online appointment booking</li>
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Service menus with pricing</li>
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Stylist profiles & portfolios</li>
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> E-gift card integration</li>
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Gallery & before/after showcases</li>
+        <p class="text-gray-400 text-sm leading-relaxed mb-4">Online booking, stylist portfolios, service menus & digital gift card sales for beauty pros.</p>
+        <ul class="text-sm text-gray-300 space-y-2 mb-6">
+          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Online booking (Vagaro, Square, Booksy)</li>
+          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Stylist portfolios & before/after galleries</li>
+          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Digital gift card sales</li>
         </ul>
-        <a href="/free-audit/" class="text-sm font-semibold text-amd-red-text hover:underline">Get a free salon audit →</a>
-        <a href="/industries/salons/" class="block mt-3 text-sm font-semibold text-white hover:text-electric-blue transition">Learn more →</a>
-      </div>
+        <span class="text-sm font-semibold text-amd-red-text group-hover:underline">Learn more →</span>
+      </a>
 
       <!-- Churches & Nonprofits -->
-      <div class="bg-surface-card border border-border-dim rounded-2xl p-8 hover:border-amd-red/40 transition-all duration-300" id="churches">
+      <a href="/industries/churches/" class="group block bg-surface-card border border-border-dim rounded-2xl p-8 hover:border-amd-red/40 transition-all duration-300">
         <div class="text-5xl mb-5">⛪</div>
         <h2 class="text-xl font-bold text-white mb-3">Churches & Nonprofits</h2>
-        <p class="text-gray-400 text-sm leading-relaxed mb-4">Event calendars, online donations, sermon archives, and community features — grow your congregation's digital presence.</p>
-        <ul class="text-sm text-gray-400 space-y-2 mb-6">
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Event calendars & service times</li>
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Online donation integration</li>
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Sermon archives (video + audio)</li>
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Volunteer & small group signups</li>
-          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> New visitor welcome pages</li>
+        <p class="text-gray-400 text-sm leading-relaxed mb-4">Online giving, event calendars, sermon archives & volunteer signups for congregations.</p>
+        <ul class="text-sm text-gray-300 space-y-2 mb-6">
+          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Online giving (Tithe.ly, Pushpay)</li>
+          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Event calendars & registration</li>
+          <li class="flex items-start gap-2"><span class="text-amd-red-text">✓</span> Sermon archive with video/audio</li>
         </ul>
-        <a href="/free-audit/" class="text-sm font-semibold text-amd-red-text hover:underline">Get a free church audit →</a>
-        <a href="/industries/churches/" class="block mt-3 text-sm font-semibold text-white hover:text-electric-blue transition">Learn more →</a>
-      </div>
+        <span class="text-sm font-semibold text-amd-red-text group-hover:underline">Learn more →</span>
+      </a>
 
     </div>
 
@@ -274,5 +278,6 @@
     </div>
   </footer>
   <script src="/js/chatbot-widget.js" defer></script>
+  <script src="/js/main.js" defer></script>
 </body>
 </html>

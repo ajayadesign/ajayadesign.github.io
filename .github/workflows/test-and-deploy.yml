@@ -308,6 +308,9 @@ jobs:
                    --exclude='MEMORY.md' \
                    --exclude='.env' \
                    --exclude='.env.*' \
+                   --exclude='scripts' \
+                   --exclude='index-old.html' \
+                   --exclude='index.html.bak' \
                    --exclude='_site' \
                    ./ _site/
           touch _site/.nojekyll

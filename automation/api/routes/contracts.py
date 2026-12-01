@@ -19,7 +19,7 @@ from api.schemas.contract import (
     InvoiceListResponse,
     SendEmailRequest, SendEmailResponse,
     ClauseItem, InvoiceLineItem, PaymentPlanInstallment,
-    RecordPaymentRequest,
+    RecordPaymentRequest, ContractPaymentRequest, ContractReminderRequest,
 )
 from api.services.email_service import (
     send_email, build_contract_email, build_invoice_email,
@@ -63,6 +63,7 @@ def _sync_contract_fb(c: Contract) -> None:
             "estimated_completion_date": c.estimated_completion_date.isoformat() if c.estimated_completion_date else None,
             "clauses": c.clauses or [],
             "custom_notes": c.custom_notes or "",
+            "payments": c.payments or [],
             "status": c.status or "draft",
             "signed_at": c.signed_at.isoformat() if c.signed_at else None,
             "signer_name": c.signer_name,
@@ -126,6 +127,7 @@ def _contract_to_response(c: Contract) -> dict:
         "estimated_completion_date": c.estimated_completion_date,
         "clauses": c.clauses or [],
         "custom_notes": c.custom_notes or "",
+        "payments": c.payments or [],
         "provider_name": c.provider_name or "AjayaDesign",
         "provider_email": c.provider_email or "",
         "provider_address": c.provider_address or "",
@@ -480,6 +482,167 @@ async def send_contract(short_id: str, db: AsyncSession = Depends(get_db)):
         })
 
     return result_email
+
+
+# ── Contract payment tracking ───────────────────────────
+
+@router.post("/{short_id}/payments")
+async def add_contract_payment(
+    short_id: str,
+    req: ContractPaymentRequest,
+    db: AsyncSession = Depends(get_db),
+):
+    """Record a payment against a contract (supports backfilling with a custom date/method)."""
+    result = await db.execute(
+        select(Contract).where(Contract.short_id == short_id)
+    )
+    contract = result.scalar_one_or_none()
+    if not contract:
+        raise HTTPException(404, f"Contract {short_id} not found")
+
+    pay_date = (req.date or datetime.now(timezone.utc).date()).isoformat()
+    payment = {
+        "id": uuid.uuid4().hex[:12],
+        "amount": float(req.amount),
+        "date": pay_date,
+        "method": (req.method or contract.payment_method or "").strip(),
+        "note": (req.note or "").strip(),
+        "created_at": datetime.now(timezone.utc).isoformat(),
+    }
+
+    payments = [dict(p) for p in (contract.payments or [])]
+    payments.append(payment)
+    # Keep chronological order by payment date
+    payments.sort(key=lambda p: p.get("date") or "")
+    contract.payments = payments
+
+    await db.commit()
+    await db.refresh(contract)
+    _sync_contract_fb(contract)
+
+    total_paid = sum(float(p.get("amount", 0)) for p in payments)
+    total_due = float(contract.total_amount or 0)
+    await log_activity(
+        entity_type="contract", entity_id=short_id,
+        action="payment_received", icon="💵",
+        description=f"Payment of ${payment['amount']:.2f} recorded for {contract.client_name} "
+                    f"({payment['method'] or 'n/a'}, {pay_date})",
+        metadata={
+            "payment_id": payment["id"],
+            "amount": payment["amount"],
+            "method": payment["method"],
+            "date": pay_date,
+            "total_paid": total_paid,
+            "total_due": total_due,
+            "balance": round(total_due - total_paid, 2),
+        },
+    )
+    logger.info("💵 Contract payment recorded: $%.2f on %s", payment["amount"], short_id)
+    return _contract_to_response(contract)
+
+
+@router.delete("/{short_id}/payments/{payment_id}")
+async def delete_contract_payment(
+    short_id: str,
+    payment_id: str,
+    db: AsyncSession = Depends(get_db),
+):
+    """Remove a recorded payment from a contract."""
+    result = await db.execute(
+        select(Contract).where(Contract.short_id == short_id)
+    )
+    contract = result.scalar_one_or_none()
+    if not contract:
+        raise HTTPException(404, f"Contract {short_id} not found")
+
+    payments = [dict(p) for p in (contract.payments or [])]
+    removed = next((p for p in payments if p.get("id") == payment_id), None)
+    if not removed:
+        raise HTTPException(404, f"Payment {payment_id} not found")
+
+    payments = [p for p in payments if p.get("id") != payment_id]
+    contract.payments = payments
+    await db.commit()
+    await db.refresh(contract)
+    _sync_contract_fb(contract)
+
+    await log_activity(
+        entity_type="contract", entity_id=short_id,
+        action="payment_removed", icon="↩️",
+        description=f"Payment of ${float(removed.get('amount', 0)):.2f} removed from {contract.client_name}",
+        metadata={"payment_id": payment_id, "amount": float(removed.get("amount", 0))},
+    )
+    return _contract_to_response(contract)
+
+
+@router.post("/{short_id}/send-reminder")
+async def send_contract_payment_reminder(
+    short_id: str,
+    req: ContractReminderRequest | None = None,
+    db: AsyncSession = Depends(get_db),
+):
+    """Email the client a reminder to pay. Optionally bill a custom amount
+    (e.g. this month's installment) while still showing the full remaining balance."""
+    result = await db.execute(
+        select(Contract).where(Contract.short_id == short_id)
+    )
+    contract = result.scalar_one_or_none()
+    if not contract:
+        raise HTTPException(404, f"Contract {short_id} not found")
+
+    total_due = float(contract.total_amount or 0)
+    total_paid = sum(float(p.get("amount", 0)) for p in (contract.payments or []))
+    remaining = round(total_due - total_paid, 2)
+
+    if remaining <= 0:
+        return {"success": False, "message": "Contract is already paid in full."}
+
+    # Amount being billed now — custom amount if provided, else the full remaining balance.
+    bill_amount = remaining
+    if req and req.amount is not None:
+        bill_amount = round(float(req.amount), 2)
+        if bill_amount <= 0:
+            raise HTTPException(422, "Billed amount must be greater than zero.")
+        if bill_amount > remaining:
+            bill_amount = remaining
+
+    due_date = (
+        req.due_date.isoformat() if (req and req.due_date)
+        else datetime.now(timezone.utc).date().isoformat()
+    )
+
+    subject, html = build_payment_reminder_email(
+        client_name=contract.client_name,
+        invoice_number=contract.project_name or f"Contract #{contract.short_id}",
+        installment_amount=f"{bill_amount:.2f}",
+        due_date=due_date,
+        remaining_balance=f"{remaining:.2f}",
+        payment_method=contract.payment_method or "",
+    )
+
+    email_result = await send_email(
+        to=contract.client_email,
+        subject=subject,
+        body_html=html,
+    )
+
+    if email_result.get("success"):
+        await log_activity(
+            entity_type="contract", entity_id=short_id,
+            action="reminder_sent", icon="🔔",
+            description=f"Payment reminder sent to {contract.client_email} — "
+                        f"billed ${bill_amount:.2f} (${remaining:.2f} remaining)",
+            metadata={
+                "client_email": contract.client_email,
+                "billed_amount": bill_amount,
+                "remaining": remaining,
+                "due_date": due_date,
+            },
+        )
+        logger.info("🔔 Contract payment reminder sent for %s to %s (billed $%.2f)",
+                    short_id, contract.client_email, bill_amount)
+
+    return email_result
 
 
 # ═══════════════════════════════════════════════════════

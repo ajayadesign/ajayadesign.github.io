@@ -8,6 +8,7 @@ const { test, expect } = require('@playwright/test');
 
 const PAGES = [
   '/',
+  '/web/',
   '/works/',
   '/edge/',
   '/contact/',
@@ -18,49 +19,57 @@ const PAGES = [
 ];
 
 const EXPECTED_DESKTOP_LINKS = [
-  '/ai-automation/',
   '/works/',
-  '/blog/',
-  '/contact/',
   '/edge/',
+  '/blog/',
   '/grader/',
-  '/3D-print/',
-  '/tools/roi-calculator.html',
   '/free-audit/',
+  '/about/',
+  '/contact/',
 ];
 
 const EXPECTED_MOBILE_LINKS = [
-  '/ai-automation/',
   '/works/',
-  '/blog/',
-  '/contact/',
   '/edge/',
+  '/blog/',
   '/grader/',
-  '/3D-print/',
-  '/tools/roi-calculator.html',
   '/free-audit/',
+  '/about/',
+  '/contact/',
+];
+
+const EXPECTED_SUBDOMAIN_URLS = [
+  'https://ai.ajayadesign.com/',
+  'https://web.ajayadesign.com/',
+  'https://3d-print.ajayadesign.com/',
+  'https://drones.ajayadesign.com/',
 ];
 
 for (const pagePath of PAGES) {
   test(`${pagePath} has consistent desktop nav links`, async ({ page }) => {
     await page.goto(pagePath, { waitUntil: 'domcontentloaded' });
 
-    // Get all desktop nav links (inside the hidden md:flex ul)
-    const desktopLinks = await page.evaluate(() => {
+    const desktopData = await page.evaluate(() => {
       const nav = document.querySelector('nav#navbar');
-      if (!nav) return [];
+      if (!nav) return { paths: [], hrefs: [] };
       const desktopUl = nav.querySelector('ul.hidden.md\\:flex, ul[class*="hidden md:flex"]');
-      if (!desktopUl) return [];
-      return Array.from(desktopUl.querySelectorAll('a[href]'))
-        .map(a => new URL(a.href).pathname)
-        .filter(h => h !== '/'); // skip logo
+      if (!desktopUl) return { paths: [], hrefs: [] };
+      const anchors = Array.from(desktopUl.querySelectorAll('a[href]'));
+      return {
+        paths: anchors
+          .filter(a => a.origin === window.location.origin)
+          .map(a => new URL(a.href).pathname)
+          .filter(h => h !== '/'),
+        hrefs: anchors.map(a => a.href),
+      };
     });
 
-    const uniqueLinks = [...new Set(desktopLinks)].sort();
-    const expected = [...EXPECTED_DESKTOP_LINKS].sort();
-
-    for (const link of expected) {
+    const uniqueLinks = [...new Set(desktopData.paths)].sort();
+    for (const link of EXPECTED_DESKTOP_LINKS) {
       expect(uniqueLinks, `Page ${pagePath} missing desktop nav link: ${link}`).toContain(link);
+    }
+    for (const url of EXPECTED_SUBDOMAIN_URLS) {
+      expect(desktopData.hrefs, `Page ${pagePath} missing subdomain link in desktop nav: ${url}`).toContain(url);
     }
   });
 
@@ -70,29 +79,32 @@ for (const pagePath of PAGES) {
 
     await page.goto(pagePath, { waitUntil: 'domcontentloaded' });
 
-    // Mobile menu button exists
     const menuBtn = page.locator('#mobile-menu-btn');
     await expect(menuBtn).toBeVisible();
 
-    // Click to open
     await menuBtn.click();
     const mobileMenu = page.locator('#mobile-menu');
     await expect(mobileMenu).toBeVisible();
 
-    // Check mobile links
-    const mobileLinks = await page.evaluate(() => {
+    const mobileData = await page.evaluate(() => {
       const menu = document.getElementById('mobile-menu');
-      if (!menu) return [];
-      return Array.from(menu.querySelectorAll('a[href]'))
-        .map(a => new URL(a.href).pathname)
-        .filter(h => h !== '/');
+      if (!menu) return { paths: [], hrefs: [] };
+      const anchors = Array.from(menu.querySelectorAll('a[href]'));
+      return {
+        paths: anchors
+          .filter(a => a.origin === window.location.origin)
+          .map(a => new URL(a.href).pathname)
+          .filter(h => h !== '/'),
+        hrefs: anchors.map(a => a.href),
+      };
     });
 
-    const uniqueMobile = [...new Set(mobileLinks)].sort();
-    const expectedMobile = [...EXPECTED_MOBILE_LINKS].sort();
-
-    for (const link of expectedMobile) {
+    const uniqueMobile = [...new Set(mobileData.paths)].sort();
+    for (const link of EXPECTED_MOBILE_LINKS) {
       expect(uniqueMobile, `Page ${pagePath} missing mobile nav link: ${link}`).toContain(link);
+    }
+    for (const url of EXPECTED_SUBDOMAIN_URLS) {
+      expect(mobileData.hrefs, `Page ${pagePath} missing subdomain link in mobile nav: ${url}`).toContain(url);
     }
   });
 

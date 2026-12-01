@@ -5,6 +5,7 @@ AjayaDesign Automation — Contract & Invoice Pydantic schemas.
 from __future__ import annotations
 
 from datetime import date, datetime
+from datetime import date as datetime_date
 from decimal import Decimal
 from typing import Optional
 from uuid import UUID
@@ -80,6 +81,7 @@ class ContractResponse(BaseModel):
     provider_address: str
     status: str
     sign_token: str
+    payments: list[dict] = []
     signed_at: Optional[datetime] = None
     signer_name: Optional[str] = None
     created_at: Optional[datetime] = None
@@ -99,6 +101,19 @@ class ContractListResponse(BaseModel):
 class ContractSignRequest(BaseModel):
     signer_name: str
     signature_data: str  # base64 PNG
+
+
+# ── Contract payment tracking ───────────────────────────
+class ContractPaymentRequest(BaseModel):
+    amount: Decimal = Field(..., gt=0)
+    date: Optional[datetime_date] = None  # payment date (backfill supported); defaults to today
+    method: str = ""             # venmo, zelle, paypal, bank, cash, check, other
+    note: str = ""
+
+
+class ContractReminderRequest(BaseModel):
+    amount: Optional[Decimal] = None       # custom bill amount; None = full remaining balance
+    due_date: Optional[datetime_date] = None  # defaults to today
 
 
 # ── Invoice ─────────────────────────────────────────────

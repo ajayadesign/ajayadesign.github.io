@@ -268,6 +268,8 @@ function _renderSignedView($el, c) {
       </div>` : ''}
     </div>
 
+    ${_renderContractPaymentsCard(c)}
+
     <!-- ═══ All Clauses ═══ -->
     <div class="mb-6">
       <div class="text-[0.6rem] font-mono text-electric uppercase tracking-widest mb-3">📋 Contract Clauses (${enabledClauses.length})</div>
@@ -325,6 +327,254 @@ function _renderSignedView($el, c) {
   // Load entity-specific history timeline
   if (typeof loadEntityHistory === 'function') {
     loadEntityHistory('contract', c.short_id, document.getElementById('ct-entity-history'));
+  }
+}
+
+// ── Payment Tracking (per-client / per-contract) ───────
+const CT_PAYMENT_METHODS = ['venmo', 'zelle', 'paypal', 'bank', 'cash', 'check', 'other'];
+
+function _contractPayments(c) {
+  const raw = (c && c.payments) || [];
+  // Firebase may store arrays as indexed objects {0:{...},1:{...}}
+  const arr = Array.isArray(raw) ? raw
+    : (raw && typeof raw === 'object') ? Object.values(raw)
+    : [];
+  return arr.map(p => ({ ...p })).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+}
+
+function _renderContractPaymentsCard(c) {
+  const payments = _contractPayments(c);
+  const total = parseFloat(c.total_amount || 0);
+  const paid = payments.reduce((sum, p) => sum + (parseFloat(p.amount) || 0), 0);
+  const balance = Math.max(0, total - paid);
+  const pct = total > 0 ? Math.min(100, Math.round((paid / total) * 100)) : 0;
+  const isPaidInFull = total > 0 && balance <= 0.005;
+  const today = new Date().toISOString().slice(0, 10);
+
+  const rows = payments.length
+    ? payments.map(p => `
+        <tr class="border-b border-border/50">
+          <td class="py-2 pr-3 text-xs text-gray-300 font-mono whitespace-nowrap">${esc(p.date || '—')}</td>
+          <td class="py-2 pr-3 text-xs text-neon-green font-mono font-semibold whitespace-nowrap">$${(parseFloat(p.amount) || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
+          <td class="py-2 pr-3 text-xs text-gray-400 font-mono capitalize">${esc(p.method || '—')}</td>
+          <td class="py-2 pr-3 text-xs text-gray-500">${esc(p.note || '')}</td>
+          <td class="py-2 text-right">
+            <button onclick="deleteContractPayment('${esc(p.id)}')" class="text-gray-600 hover:text-brand-link transition text-xs" title="Remove payment">✕</button>
+          </td>
+        </tr>`).join('')
+    : `<tr><td colspan="5" class="py-3 text-xs text-gray-600 font-mono text-center">No payments recorded yet.</td></tr>`;
+
+  return `
+    <!-- ═══ Payment Tracking ═══ -->
+    <div class="mb-6 bg-surface-2 rounded-xl border border-electric/20 p-5">
+      <div class="flex items-center justify-between mb-4">
+        <div class="text-[0.6rem] font-mono text-electric uppercase tracking-widest">💳 Payment Tracking</div>
+        <button onclick="sendContractPaymentReminder()"
+          class="px-3 py-1.5 rounded-lg text-xs font-mono font-semibold bg-neon-yellow/15 text-neon-yellow border border-neon-yellow/30 hover:bg-neon-yellow/25 transition ${isPaidInFull ? 'opacity-40 pointer-events-none' : ''}">
+          🔔 Send Reminder Email
+        </button>
+      </div>
+
+      <!-- Totals -->
+      <div class="grid grid-cols-3 gap-4 mb-4">
+        <div><span class="text-[0.6rem] text-gray-600 block">Total</span><span class="text-base text-white font-mono font-semibold">$${total.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span></div>
+        <div><span class="text-[0.6rem] text-gray-600 block">Paid</span><span class="text-base text-neon-green font-mono font-semibold">$${paid.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span></div>
+        <div><span class="text-[0.6rem] text-gray-600 block">Balance</span><span class="text-base font-mono font-semibold ${isPaidInFull ? 'text-neon-green' : 'text-neon-orange'}">$${balance.toLocaleString('en-US', { minimumFractionDigits: 2 })}</span></div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="w-full h-2 bg-surface rounded-full overflow-hidden mb-1">
+        <div class="h-full ${isPaidInFull ? 'bg-neon-green' : 'bg-electric'} transition-all" style="width:${pct}%"></div>
+      </div>
+      <div class="text-[0.6rem] font-mono text-gray-600 mb-4">${pct}% paid ${isPaidInFull ? '· ✅ Paid in full' : ''}</div>
+
+      <!-- Payments table -->
+      <div class="overflow-x-auto mb-4">
+        <table class="w-full">
+          <thead>
+            <tr class="border-b border-border">
+              <th class="py-1.5 pr-3 text-left text-[0.55rem] font-mono text-gray-600 uppercase tracking-widest">Date</th>
+              <th class="py-1.5 pr-3 text-left text-[0.55rem] font-mono text-gray-600 uppercase tracking-widest">Amount</th>
+              <th class="py-1.5 pr-3 text-left text-[0.55rem] font-mono text-gray-600 uppercase tracking-widest">Method</th>
+              <th class="py-1.5 pr-3 text-left text-[0.55rem] font-mono text-gray-600 uppercase tracking-widest">Note</th>
+              <th class="py-1.5"></th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+
+      <!-- Record / backfill a payment -->
+      <div class="pt-4 border-t border-border">
+        <div class="text-[0.6rem] font-mono text-gray-500 uppercase tracking-widest mb-2">Record a payment (backfill supported)</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-2">
+          <input id="ct-pay-amount" type="number" step="0.01" min="0" placeholder="Amount $"
+            class="bg-surface border border-border rounded-lg px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-electric" />
+          <input id="ct-pay-date" type="date" value="${today}"
+            class="bg-surface border border-border rounded-lg px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-electric" />
+          <select id="ct-pay-method"
+            class="bg-surface border border-border rounded-lg px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-electric">
+            ${CT_PAYMENT_METHODS.map(m => `<option value="${m}" ${m === (c.payment_method || '') ? 'selected' : ''}>${m.charAt(0).toUpperCase() + m.slice(1)}</option>`).join('')}
+          </select>
+          <input id="ct-pay-note" type="text" placeholder="Note (optional)"
+            class="bg-surface border border-border rounded-lg px-3 py-2 text-xs text-white font-mono focus:outline-none focus:border-electric" />
+        </div>
+        <button onclick="recordContractPayment()"
+          class="px-4 py-2 rounded-lg text-xs font-mono font-semibold bg-neon-green/15 text-neon-green border border-neon-green/30 hover:bg-neon-green/25 transition">
+          + Add Payment
+        </button>
+      </div>
+    </div>`;
+}
+
+async function recordContractPayment() {
+  if (!currentContract || !currentContract.short_id) {
+    alert('Save the contract first.');
+    return;
+  }
+  const amount = parseFloat(document.getElementById('ct-pay-amount').value);
+  const date = document.getElementById('ct-pay-date').value || new Date().toISOString().slice(0, 10);
+  const method = document.getElementById('ct-pay-method').value || '';
+  const note = document.getElementById('ct-pay-note').value.trim();
+
+  if (!amount || amount <= 0) {
+    alert('Enter a valid payment amount.');
+    return;
+  }
+
+  let saved = false;
+
+  // Try API first
+  try {
+    const res = await fetch(`${API_BASE}/contracts/${currentContract.short_id}/payments`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ amount, date, method, note }),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    currentContract = await res.json();
+    saved = true;
+  } catch (apiErr) {
+    console.warn('[Contracts] API record-payment failed, trying Firebase:', apiErr.message);
+  }
+
+  // Fallback: Firebase RTDB
+  if (!saved && window.__db) {
+    try {
+      const payments = _contractPayments(currentContract);
+      payments.push({
+        id: 'pay-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        amount, date, method, note,
+        created_at: new Date().toISOString(),
+      });
+      payments.sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+      await window.__db.ref(`contracts/${currentContract.short_id}/payments`).set(payments);
+      currentContract.payments = payments;
+      saved = true;
+      console.info('[Contracts] Payment saved to Firebase');
+    } catch (fbErr) {
+      console.error('[Contracts] Firebase payment save failed:', fbErr);
+    }
+  }
+
+  if (saved) {
+    _showSignedContractView(currentContract);
+    if (typeof loadAllContracts === 'function') loadAllContracts();
+  } else {
+    alert('Failed to record payment: API and Firebase both unavailable.');
+  }
+}
+
+async function deleteContractPayment(paymentId) {
+  if (!currentContract || !currentContract.short_id) return;
+  if (!confirm('Remove this payment record?')) return;
+
+  let done = false;
+
+  try {
+    const res = await fetch(`${API_BASE}/contracts/${currentContract.short_id}/payments/${paymentId}`, {
+      method: 'DELETE',
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    currentContract = await res.json();
+    done = true;
+  } catch (apiErr) {
+    console.warn('[Contracts] API delete-payment failed, trying Firebase:', apiErr.message);
+  }
+
+  if (!done && window.__db) {
+    try {
+      const payments = _contractPayments(currentContract).filter(p => p.id !== paymentId);
+      await window.__db.ref(`contracts/${currentContract.short_id}/payments`).set(payments);
+      currentContract.payments = payments;
+      done = true;
+    } catch (fbErr) {
+      console.error('[Contracts] Firebase delete-payment failed:', fbErr);
+    }
+  }
+
+  if (done) {
+    _showSignedContractView(currentContract);
+    if (typeof loadAllContracts === 'function') loadAllContracts();
+  } else {
+    alert('Failed to remove payment.');
+  }
+}
+
+async function sendContractPaymentReminder() {
+  if (!currentContract || !currentContract.short_id) {
+    alert('Save the contract first.');
+    return;
+  }
+  const total = parseFloat(currentContract.total_amount || 0);
+  const paid = _contractPayments(currentContract).reduce((s, p) => s + (parseFloat(p.amount) || 0), 0);
+  const balance = Math.max(0, total - paid);
+  if (balance <= 0.005) {
+    alert('This contract is already paid in full — no reminder needed.');
+    return;
+  }
+
+  // Ask how much to bill this reminder — default to the full remaining balance.
+  const input = prompt(
+    `How much do you want to bill on this reminder?\n\n` +
+    `Remaining balance: $${balance.toFixed(2)}\n\n` +
+    `Enter a custom amount, or leave as-is to bill the full balance:`,
+    balance.toFixed(2)
+  );
+  if (input === null) return;  // cancelled
+
+  let billAmount = parseFloat(input);
+  if (isNaN(billAmount) || billAmount <= 0) {
+    alert('Please enter a valid amount greater than $0.');
+    return;
+  }
+  if (billAmount > balance) billAmount = balance;
+
+  if (!confirm(
+    `Send a payment reminder to ${currentContract.client_email}?\n\n` +
+    `Billing now: $${billAmount.toFixed(2)}\n` +
+    `Remaining balance (as of today): $${balance.toFixed(2)}`
+  )) return;
+
+  try {
+    const res = await fetch(`${API_BASE}/contracts/${currentContract.short_id}/send-reminder`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ amount: billAmount }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (data.success) {
+      alert(`✅ Payment reminder sent to ${currentContract.client_email}\n\nBilled: $${billAmount.toFixed(2)} (of $${balance.toFixed(2)} remaining)`);
+    } else {
+      alert('⚠️ ' + (data.message || 'Reminder not sent.'));
+    }
+  } catch (apiErr) {
+    console.warn('[Contracts] Reminder send failed:', apiErr.message);
+    alert('Sending reminder emails requires the API server (localhost:3001) to be online.\n\nCould not send: ' + apiErr.message);
   }
 }
 

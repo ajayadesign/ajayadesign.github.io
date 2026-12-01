@@ -138,23 +138,28 @@
 <!-- ═══════════════════ NAV ═══════════════════ -->
   <nav id="navbar" class="fixed top-0 inset-x-0 z-50 bg-surface/80 backdrop-blur-lg border-b border-border-dim transition-all duration-300">
     <div class="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
+      <!-- Logo -->
       <a href="/" class="flex items-center gap-2 group">
         <span class="inline-block w-3 h-3 rounded-full bg-amd-red animate-pulse-glow"></span>
         <span class="font-mono font-bold text-white text-lg tracking-tight">Ajaya<span class="text-amd-red-text">Design</span></span>
       </a>
-      <ul class="hidden md:flex items-center gap-8 text-sm font-medium">
-        <li><a href="/ai-automation/" class="nav-link hover:text-amd-red transition-colors font-semibold text-electric-blue">AI Automation</a></li>
-        <li><a href="/works/" class="nav-link hover:text-amd-red transition-colors">Works</a></li>
-        <li><a href="/blog/" class="nav-link hover:text-amd-red transition-colors">Blog</a></li>
-        <li><a href="/contact/" class="nav-link hover:text-amd-red transition-colors">Contact</a></li>
+
+      <!-- Desktop Links -->
+      <ul class="hidden md:flex items-center gap-7 text-sm font-medium">
+        <li><a href="https://ai.ajayadesign.com/" class="nav-link hover:text-amd-red-text transition-colors font-semibold text-electric-blue">AI Agents</a></li>
+        <li><a href="https://web.ajayadesign.com/" class="nav-link hover:text-amd-red-text transition-colors">Web</a></li>
+        <li><a href="https://3d-print.ajayadesign.com/" class="nav-link hover:text-amd-red-text transition-colors">3D Print</a></li>
+        <li><a href="https://drones.ajayadesign.com/" target="_blank" rel="noopener noreferrer" class="nav-link hover:text-amd-red-text transition-colors">Drones ↗</a></li>
         <li class="relative group">
-          <button class="nav-link hover:text-amd-red transition-colors flex items-center gap-1" aria-label="More navigation options">More <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
+          <button class="nav-link hover:text-amd-red-text transition-colors flex items-center gap-1" aria-label="More navigation options">More <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg></button>
           <ul class="absolute top-full right-0 mt-2 w-48 bg-surface-card border border-border-dim rounded-lg py-2 shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-            <li><a href="/edge/" class="block px-4 py-2 text-sm hover:text-amd-red hover:bg-surface-alt transition-colors">The Edge</a></li>
-            <li><a href="/grader/" class="block px-4 py-2 text-sm hover:text-amd-red hover:bg-surface-alt transition-colors">Grader</a></li>
-            <li><a href="/3D-print/" class="block px-4 py-2 text-sm hover:text-amd-red hover:bg-surface-alt transition-colors">3D Academy</a></li>
-            <li><a href="/tools/roi-calculator.html" class="block px-4 py-2 text-sm hover:text-amd-red hover:bg-surface-alt transition-colors">ROI Calculator</a></li>
-            <li><a href="/free-audit/" class="block px-4 py-2 text-sm text-green-400 hover:text-amd-red hover:bg-surface-alt transition-colors">Free Audit</a></li>
+            <li><a href="/works/" class="nav-link block px-4 py-2 text-sm hover:text-amd-red-text hover:bg-surface-alt transition-colors">Works (29+)</a></li>
+            <li><a href="/edge/" class="nav-link block px-4 py-2 text-sm hover:text-amd-red-text hover:bg-surface-alt transition-colors">The Edge</a></li>
+            <li><a href="/blog/" class="nav-link block px-4 py-2 text-sm hover:text-amd-red-text hover:bg-surface-alt transition-colors">Blog</a></li>
+            <li><a href="/grader/" class="nav-link block px-4 py-2 text-sm hover:text-amd-red-text hover:bg-surface-alt transition-colors">Website Grader</a></li>
+            <li><a href="/free-audit/" class="nav-link block px-4 py-2 text-sm text-green-400 hover:text-amd-red-text hover:bg-surface-alt transition-colors">Free Audit</a></li>
+            <li><a href="/about/" class="nav-link block px-4 py-2 text-sm hover:text-amd-red-text hover:bg-surface-alt transition-colors">About</a></li>
+            <li><a href="/contact/" class="nav-link block px-4 py-2 text-sm hover:text-amd-red-text hover:bg-surface-alt transition-colors">Contact</a></li>
           </ul>
         </li>
         <li>
@@ -163,6 +168,8 @@
           </a>
         </li>
       </ul>
+
+      <!-- Mobile Menu Button -->
       <button id="mobile-menu-btn" class="relative z-10 md:hidden text-gray-400 hover:text-white" aria-label="Toggle menu">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
@@ -170,32 +177,41 @@
         </svg>
       </button>
     </div>
+
+    <!-- Mobile Menu -->
     <div id="mobile-menu" class="hidden md:hidden border-t border-border-dim bg-surface/95 backdrop-blur-lg">
       <ul class="flex flex-col gap-1 px-6 py-4 text-sm font-medium">
-        <li><a href="/ai-automation/" class="nav-link block py-2 hover:text-amd-red transition-colors font-semibold text-electric-blue">AI Automation</a></li>
-        <li><a href="/works/" class="nav-link block py-2 hover:text-amd-red transition-colors">Works</a></li>
-        <li><a href="/blog/" class="nav-link block py-2 hover:text-amd-red transition-colors">Blog</a></li>
-        <li><a href="/contact/" class="nav-link block py-2 hover:text-amd-red transition-colors">Contact</a></li>
-        <li class="pt-2 border-t border-border-dim mt-2"><p class="text-xs text-gray-400 font-mono py-1">More</p></li>
-        <li><a href="/edge/" class="nav-link block py-2 hover:text-amd-red transition-colors">The Edge</a></li>
-        <li><a href="/grader/" class="nav-link block py-2 hover:text-amd-red transition-colors">Grader</a></li>
-        <li><a href="/3D-print/" class="nav-link block py-2 hover:text-amd-red transition-colors">3D Academy</a></li>
-        <li><a href="/tools/roi-calculator.html" class="nav-link block py-2 hover:text-amd-red transition-colors">ROI Calculator</a></li>
-        <li><a href="/free-audit/" class="nav-link block py-2 hover:text-amd-red transition-colors font-semibold text-green-400">Free Audit</a></li>
+        <li><a href="https://ai.ajayadesign.com/" class="nav-link block py-2 hover:text-amd-red-text transition-colors font-semibold text-electric-blue">AI Agents</a></li>
+        <li><a href="https://web.ajayadesign.com/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">Web</a></li>
+        <li><a href="https://3d-print.ajayadesign.com/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">3D Print</a></li>
+        <li><a href="https://drones.ajayadesign.com/" target="_blank" rel="noopener noreferrer" class="nav-link block py-2 hover:text-amd-red-text transition-colors">Drones ↗</a></li>
+        <li class="pt-2 border-t border-border-dim mt-2">
+          <p class="text-xs text-gray-400 font-mono py-1">More</p>
+        </li>
+        <li><a href="/works/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">Works (29+)</a></li>
+        <li><a href="/edge/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">The Edge</a></li>
+        <li><a href="/blog/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">Blog</a></li>
+        <li><a href="/grader/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">Website Grader</a></li>
+        <li><a href="/free-audit/" class="nav-link block py-2 hover:text-amd-red-text transition-colors font-semibold text-green-400">Free Audit</a></li>
+        <li><a href="/about/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">About</a></li>
+        <li><a href="/contact/" class="nav-link block py-2 hover:text-amd-red-text transition-colors">Contact</a></li>
         <li class="pt-2">
-          <a href="/contact/" class="block text-center px-5 py-2 bg-amd-red-btn text-white rounded font-mono text-sm hover:bg-red-800 transition-colors">Start Free</a>
+          <a href="/contact/" class="block text-center px-5 py-2 bg-amd-red-btn text-white rounded font-mono text-sm hover:bg-red-800 transition-colors">
+            Start Free
+          </a>
         </li>
       </ul>
     </div>
   </nav>
 
 
+  <main>
 <!-- ═══════════════════ HERO ═══════════════════ -->
 <section class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 overflow-hidden">
   <div class="absolute inset-0 bg-gradient-to-b from-electric-blue/5 via-transparent to-transparent pointer-events-none"></div>
   <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
     <p class="font-mono text-electric-blue text-sm tracking-widest uppercase mb-4">// Free Tools & Resources</p>
-    <h1 class="font-mono font-bold text-4xl sm:text-5xl lg:text-6xl text-white leading-tight tracking-tight mb-6">
+    <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-white leading-tight tracking-tight mb-6">
       Free Resources to <span class="text-electric-blue">Grow Your Business</span> Online
     </h1>
     <p class="text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed">
@@ -213,7 +229,7 @@
       <!-- Free Website Audit -->
       <div class="group relative p-8 rounded-xl bg-surface-card border border-border-dim hover:border-electric-blue/40 transition-all duration-300 flex flex-col">
         <div class="text-4xl mb-4">📋</div>
-        <h2 class="font-mono text-lg font-bold text-white mb-2">Free Website Audit</h2>
+        <h2 class="font-display text-lg font-bold text-white mb-2">Free Website Audit</h2>
         <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-1">Find out what's costing you customers. Get a detailed performance, SEO, and conversion audit — completely free.</p>
         <a href="/free-audit/" class="inline-flex items-center gap-2 px-5 py-2.5 bg-electric-blue text-surface font-mono text-sm font-bold rounded hover:bg-cyan-300 transition-colors w-fit">
           Get Free Audit →
@@ -223,7 +239,7 @@
       <!-- ROI Calculator -->
       <div class="group relative p-8 rounded-xl bg-surface-card border border-border-dim hover:border-electric-blue/40 transition-all duration-300 flex flex-col">
         <div class="text-4xl mb-4">🧮</div>
-        <h2 class="font-mono text-lg font-bold text-white mb-2">ROI Calculator</h2>
+        <h2 class="font-display text-lg font-bold text-white mb-2">ROI Calculator</h2>
         <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-1">See what a new website is worth to your business. Calculate your potential return on investment in under 60 seconds.</p>
         <a href="/tools/roi-calculator.html" class="inline-flex items-center gap-2 px-5 py-2.5 bg-electric-blue text-surface font-mono text-sm font-bold rounded hover:bg-cyan-300 transition-colors w-fit">
           Calculate ROI →
@@ -233,7 +249,7 @@
       <!-- Speed Test -->
       <div class="group relative p-8 rounded-xl bg-surface-card border border-border-dim hover:border-electric-blue/40 transition-all duration-300 flex flex-col">
         <div class="text-4xl mb-4">⚡</div>
-        <h2 class="font-mono text-lg font-bold text-white mb-2">Speed Test</h2>
+        <h2 class="font-display text-lg font-bold text-white mb-2">Speed Test</h2>
         <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-1">Test your website speed right now. Slow sites lose customers — find out if yours is costing you money.</p>
         <a href="/tools/speed-test.html" class="inline-flex items-center gap-2 px-5 py-2.5 bg-electric-blue text-surface font-mono text-sm font-bold rounded hover:bg-cyan-300 transition-colors w-fit">
           Test Speed →
@@ -243,7 +259,7 @@
       <!-- Competitor Spy -->
       <div class="group relative p-8 rounded-xl bg-surface-card border border-border-dim hover:border-electric-blue/40 transition-all duration-300 flex flex-col">
         <div class="text-4xl mb-4">🔍</div>
-        <h2 class="font-mono text-lg font-bold text-white mb-2">Competitor Spy</h2>
+        <h2 class="font-display text-lg font-bold text-white mb-2">Competitor Spy</h2>
         <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-1">See how you stack up against competitors. Analyze their tech, speed, and SEO — and find your advantages.</p>
         <a href="/tools/competitor-spy.html" class="inline-flex items-center gap-2 px-5 py-2.5 bg-electric-blue text-surface font-mono text-sm font-bold rounded hover:bg-cyan-300 transition-colors w-fit">
           Spy Now →
@@ -253,7 +269,7 @@
       <!-- AI Readiness Check -->
       <div class="group relative p-8 rounded-xl bg-surface-card border border-border-dim hover:border-electric-blue/40 transition-all duration-300 flex flex-col">
         <div class="text-4xl mb-4">🤖</div>
-        <h2 class="font-mono text-lg font-bold text-white mb-2">AI Readiness Check</h2>
+        <h2 class="font-display text-lg font-bold text-white mb-2">AI Readiness Check</h2>
         <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-1">Is your business ready for AI automation? Take this quick assessment and find out where AI can save you time and money.</p>
         <a href="/tools/ai-readiness.html" class="inline-flex items-center gap-2 px-5 py-2.5 bg-electric-blue text-surface font-mono text-sm font-bold rounded hover:bg-cyan-300 transition-colors w-fit">
           Check Readiness →
@@ -263,7 +279,7 @@
       <!-- Pricing Calculator -->
       <div class="group relative p-8 rounded-xl bg-surface-card border border-border-dim hover:border-electric-blue/40 transition-all duration-300 flex flex-col">
         <div class="text-4xl mb-4">💰</div>
-        <h2 class="font-mono text-lg font-bold text-white mb-2">Pricing Calculator</h2>
+        <h2 class="font-display text-lg font-bold text-white mb-2">Pricing Calculator</h2>
         <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-1">Get an instant estimate for your project. Transparent pricing with no surprises — know exactly what to budget.</p>
         <a href="/tools/pricing.html" class="inline-flex items-center gap-2 px-5 py-2.5 bg-electric-blue text-surface font-mono text-sm font-bold rounded hover:bg-cyan-300 transition-colors w-fit">
           Get Estimate →
@@ -273,7 +289,7 @@
       <!-- Speed Compare -->
       <div class="group relative p-8 rounded-xl bg-surface-card border border-border-dim hover:border-electric-blue/40 transition-all duration-300 flex flex-col sm:col-span-2 lg:col-span-1">
         <div class="text-4xl mb-4">📊</div>
-        <h2 class="font-mono text-lg font-bold text-white mb-2">Speed Compare</h2>
+        <h2 class="font-display text-lg font-bold text-white mb-2">Speed Compare</h2>
         <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-1">Compare your speed to competitors. Side-by-side performance comparison that shows exactly where you win or lose.</p>
         <a href="/tools/speed-compare.html" class="inline-flex items-center gap-2 px-5 py-2.5 bg-electric-blue text-surface font-mono text-sm font-bold rounded hover:bg-cyan-300 transition-colors w-fit">
           Compare Now →
@@ -291,7 +307,7 @@
 <section class="py-20 sm:py-28">
   <div class="max-w-4xl mx-auto px-6 text-center">
     <p class="font-mono text-electric-blue text-sm tracking-widest uppercase mb-4">// Why These Tools?</p>
-    <h2 class="font-mono text-3xl sm:text-4xl font-bold text-white mb-12">
+    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-12">
       Built Different. <span class="text-electric-blue">Built Better.</span>
     </h2>
 
@@ -329,7 +345,7 @@
 <!-- ═══════════════════ CTA ═══════════════════ -->
 <section class="py-20 sm:py-28">
   <div class="max-w-3xl mx-auto px-6 text-center">
-    <h2 class="font-mono text-3xl sm:text-4xl font-bold text-white mb-4">Want <span class="text-electric-blue">Personalized</span> Advice?</h2>
+    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-4">Want <span class="text-electric-blue">Personalized</span> Advice?</h2>
     <p class="text-gray-400 max-w-lg mx-auto mb-10 leading-relaxed">
       These tools give you a starting point. If you want a custom strategy tailored to your business, let's talk — no pressure, no commitment.
     </p>
@@ -342,6 +358,8 @@
 
 
 <!-- ═══════════════════ FOOTER ═══════════════════ -->
+  </main>
+
 <footer class="border-t border-border-dim py-12">
   <div class="max-w-6xl mx-auto px-6">
     <div class="flex flex-col md:flex-row items-center justify-between gap-6">

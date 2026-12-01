@@ -11,6 +11,7 @@ import hmac
 import hashlib
 import json
 import logging
+import re
 import time
 from typing import Optional
 
@@ -97,12 +98,124 @@ def detect_tier_from_session(session: dict) -> str:
     return "course"  # Default fallback
 
 
+async def handle_sanz_payment(session: dict, metadata: dict) -> dict:
+    """
+    Handle a completed Sanz-the-Nanny pay-by-card link.
+
+    1. Append a 'paid' event to the tracked link in the Sanz Firebase RTDB.
+    2. Email the alert recipients that the payment was completed.
+    3. Send a Telegram notification.
+    """
+    import httpx
+    from api.services.email_service import send_email
+    from api.services.notify import _esc_md, _send_tg_message
+
+    customer = session.get("customer_details", {}) or {}
+    customer_email = customer.get("email", "")
+    customer_name = customer.get("name", "") or metadata.get("client_name", "")
+    amount_total = (session.get("amount_total", 0) or 0) / 100
+    description = metadata.get("description", "Payment")
+    track_id = metadata.get("track_id", "")
+    session_id = session.get("id", "unknown")
+
+    result = {
+        "source": "sanz_nanny",
+        "email": customer_email,
+        "name": customer_name,
+        "amount": amount_total,
+        "track_id": track_id,
+        "description": description,
+    }
+
+    logger.info(
+        "💰 Sanz payment completed: %s paid $%.2f (%s)",
+        customer_name or customer_email, amount_total, description,
+    )
+
+    # 1. Append a paid event to the tracked link (public append-only node).
+    if track_id:
+        try:
+            safe_id = re.sub(r"[.#$\[\]/]", "", track_id)
+            url = f"{settings.sanz_firebase_db_url}/payment_links/{safe_id}/payments.json"
+            payload = {
+                "status": "paid",
+                "amount": amount_total,
+                "stripe_session": session_id,
+                "customer_email": customer_email,
+                "customer_name": customer_name,
+                "ts": int(time.time() * 1000),
+            }
+            async with httpx.AsyncClient(timeout=15.0) as client:
+                resp = await client.post(url, json=payload)
+            result["firebase"] = "recorded" if resp.status_code < 400 else f"http {resp.status_code}"
+        except Exception as e:
+            logger.error("Failed to record Sanz paid event: %s", e)
+            result["firebase"] = f"error: {e}"
+    else:
+        result["firebase"] = "skipped (no track_id)"
+
+    # 2. Email the alert recipients.
+    recipients = [e.strip() for e in (settings.payment_alert_email or "").split(",") if e.strip()]
+    if recipients:
+        body = (
+            "<div style='font-family:Segoe UI,Arial,sans-serif;max-width:560px;margin:auto;'>"
+            "<div style='background:linear-gradient(135deg,#4caf50,#2e7d32);padding:24px;"
+            "text-align:center;border-radius:12px 12px 0 0;'>"
+            "<h1 style='color:#fff;margin:0;font-size:20px;'>✅ Payment Received</h1>"
+            "<p style='color:#e8f5e9;margin:4px 0 0;font-size:13px;'>Sanz the Nanny</p></div>"
+            "<div style='background:#fff;padding:24px;border:1px solid #eee;border-top:none;'>"
+            "<table style='width:100%;font-size:14px;color:#333;'>"
+            f"<tr><td style='padding:5px 8px;color:#999;'>For</td><td style='padding:5px 8px;font-weight:600;'>{description}</td></tr>"
+            f"<tr><td style='padding:5px 8px;color:#999;'>Amount paid</td><td style='padding:5px 8px;font-weight:600;'>${amount_total:.2f}</td></tr>"
+            f"<tr><td style='padding:5px 8px;color:#999;'>Client</td><td style='padding:5px 8px;font-weight:600;'>{customer_name or '—'}</td></tr>"
+            f"<tr><td style='padding:5px 8px;color:#999;'>Email</td><td style='padding:5px 8px;font-weight:600;'>{customer_email or '—'}</td></tr>"
+            f"<tr><td style='padding:5px 8px;color:#999;'>Time</td><td style='padding:5px 8px;font-weight:600;'>{time.strftime('%b %d, %Y %I:%M %p')}</td></tr>"
+            "</table>"
+            "<p style='color:#4caf50;font-weight:600;margin-top:16px;'>💚 Money in the bank!</p>"
+            "</div></div>"
+        )
+        subject = f"✅ Payment received: ${amount_total:.2f} — {description}"
+        for recipient in recipients:
+            try:
+                await send_email(recipient, subject, body)
+            except Exception as e:
+                logger.error("Sanz payment email to %s failed: %s", recipient, e)
+        result["email_sent"] = len(recipients)
+
+    # 3. Telegram notification.
+    try:
+        message = "\n".join([
+            "✅ *Payment Received* \\(Sanz\\)",
+            "",
+            f"📝 *For:* {_esc_md(description)}",
+            f"💵 *Amount:* {_esc_md(f'${amount_total:.2f}')}",
+            f"👤 *Client:* {_esc_md(customer_name or '—')}",
+            f"📧 *Email:* `{_esc_md(customer_email or '—')}`",
+        ])
+        await _send_tg_message({
+            "chat_id": settings.telegram_chat_id,
+            "text": message,
+            "parse_mode": "MarkdownV2",
+        })
+        result["telegram"] = "sent"
+    except Exception as e:
+        logger.error("Sanz Telegram notification failed: %s", e)
+        result["telegram"] = f"error: {e}"
+
+    return result
+
+
 async def handle_checkout_completed(session: dict) -> dict:
     """
     Process a completed Stripe checkout session.
 
     Returns dict with results for logging.
     """
+    # Sanz-the-Nanny pay-by-card links are tagged with metadata.source.
+    metadata = session.get("metadata", {}) or {}
+    if metadata.get("source") == "sanz_nanny":
+        return await handle_sanz_payment(session, metadata)
+
     from api.services.firebase import is_initialized as fb_initialized
     from api.services.notify import _esc_md, _send_tg_message
 

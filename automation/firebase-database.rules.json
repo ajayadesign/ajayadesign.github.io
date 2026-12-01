@@ -1,156 +1,360 @@
 {
   "rules": {
-    "leads": {
-      ".read": false,
-      ".write": true,
-      ".indexOn": ["status", "timestamp"],
-      "$leadId": {
-        ".validate": "newData.hasChildren(['businessName', 'email'])"
+    "approved_users": {
+      ".read": "auth != null && auth.token.email === 'ajayadesign@gmail.com'",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.email === 'ajayadesign@gmail.com')",
+        ".write": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || (auth.uid === $uid && !data.exists()))",
+        ".validate": "newData.hasChildren(['email', 'tier']) && newData.child('tier').isString() && newData.child('tier').val().matches(/^(stl|course|session|bundle)$/)"
       }
     },
-    "signing": {
-      ".indexOn": ["status"],
-      "$signToken": {
-        ".read": true,
-        ".write": "!data.exists() || !data.child('status').val().matches(/^(signed|processed)$/)",
-        ".validate": "newData.hasChildren(['client_name', 'project_name'])"
+    "pending_users": {
+      ".read": "auth != null && auth.token.email === 'ajayadesign@gmail.com'",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && ((auth.uid === $uid && !data.exists()) || auth.token.email === 'ajayadesign@gmail.com')",
+        ".validate": "newData.hasChildren(['email', 'requested_at']) || !data.exists()"
+      }
+    },
+    "courses": {
+      ".read": "auth != null && auth.token.email === 'ajayadesign@gmail.com'",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "progress": {
+          "$key": {
+            ".validate": "newData.isBoolean() && ($key.matches(/^module-[1-6]$/) || $key.matches(/^lesson-[1-6]-[1-9][0-9]?$/))"
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "pre_approved": {
+      ".read": "auth != null",
+      ".write": "auth != null && auth.token.email === 'ajayadesign@gmail.com'",
+      ".indexOn": [
+        "email"
+      ]
+    },
+    "course_content": {
+      ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || root.child('approved_users').child(auth.uid).exists())",
+      ".write": "auth != null && auth.token.email === 'ajayadesign@gmail.com'"
+    },
+    "email_queue": {
+      ".read": "auth != null && auth.token.email === 'ajayadesign@gmail.com'",
+      ".write": "auth != null && auth.token.email === 'ajayadesign@gmail.com'"
+    },
+    "email_unsubscribed": {
+      ".read": "auth != null && auth.token.email === 'ajayadesign@gmail.com'",
+      ".write": "auth != null && auth.token.email === 'ajayadesign@gmail.com'"
+    },
+    "site_analytics": {
+      ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+      ".write": true,
+      ".indexOn": [
+        "timestamp"
+      ],
+      ".validate": "newData.isString() || newData.hasChildren()",
+      "sessions": {
+        "$date": {
+          "$entry": {
+            ".validate": "newData.hasChildren(['page','ts'])"
+          }
+        }
+      },
+      "presence": {
+        "$sid": {
+          ".validate": "newData.hasChildren(['page'])"
+        }
+      },
+      "pageviews": {
+        "$date": {
+          "$page": {
+            ".validate": "newData.isNumber()"
+          }
+        }
+      },
+      "clicks": {
+        "$date": {
+          "$page": {
+            "$el": {
+              ".validate": "newData.isNumber()"
+            }
+          }
+        }
+      },
+      "scroll": {
+        "$date": {
+          "$page": {
+            ".validate": "newData.isNumber()"
+          }
+        }
+      },
+      "perf": {
+        "$date": {
+          "$page": {
+            ".validate": "newData.isNumber()"
+          }
+        }
+      },
+      "referrers": {
+        "$date": {
+          "$ref": {
+            ".validate": "newData.isNumber()"
+          }
+        }
+      }
+    },
+    "chat-leads": {
+      ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+      "$leadId": {
+        ".write": "!data.exists()",
+        ".validate": "newData.hasChildren(['email','timestamp']) && newData.child('email').isString()"
+      }
+    },
+    "exit-intent-leads": {
+      ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+      "$leadId": {
+        ".write": "!data.exists()",
+        ".validate": "newData.hasChildren(['email','timestamp']) && newData.child('email').isString()"
+      }
+    },
+    "leads": {
+      ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+      ".indexOn": [
+        "status",
+        "timestamp"
+      ],
+      "$leadId": {
+        ".write": "!data.exists() || (auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com'))",
+        ".validate": "newData.hasChildren(['email']) && newData.child('email').isString() && newData.child('email').val().length < 256"
       }
     },
     "builds": {
-      ".read": "auth != null",
-      ".write": "auth != null",
-      ".indexOn": ["created_at", "status"]
-    },
-    "contracts": {
-      ".read": "auth != null",
-      ".write": "auth != null"
-    },
-    "invoices": {
-      ".read": "auth != null",
-      ".write": "auth != null"
-    },
-    "quotes": {
-      ".read": "auth != null",
-      ".write": "auth != null"
+      ".read": true,
+      ".write": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+      ".indexOn": [
+        "created_at",
+        "status"
+      ]
     },
     "quote_viewer": {
-      ".indexOn": ["status"],
+      ".indexOn": [
+        "status"
+      ],
       "$viewToken": {
         ".read": true,
-        ".write": "!data.exists() || !data.child('status').val().matches(/^(approved|declined)$/)"
+        ".write": "!data.exists() || !data.child('status').val().matches(/^(approved|declined)$/) || (auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com'))",
+        ".validate": "newData.hasChildren()"
       }
     },
-    "portfolio": {
-      ".read": "auth != null",
-      ".write": "auth != null"
+    "quotes": {
+      ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+      "$quoteId": {
+        ".write": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')"
+      }
     },
-    "activity_logs": {
-      ".read": "auth != null",
-      ".write": "auth != null",
-      ".indexOn": ["created_at", "entity_type"]
+    "signing": {
+      ".indexOn": [
+        "status"
+      ],
+      "$signToken": {
+        ".read": true,
+        ".write": "!data.exists() || !data.child('status').val().matches(/^(signed|processed)$/) || (auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com'))",
+        ".validate": "newData.hasChildren(['client_name', 'project_name'])"
+      }
+    },
+    "contracts": {
+      ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+      ".write": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')"
+    },
+    "portfolio": {
+      ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+      ".write": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')"
     },
     "parse_requests": {
-      ".read": "auth != null",
-      ".write": true,
-      ".indexOn": ["status"]
+      ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+      ".write": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+      ".indexOn": [
+        "status"
+      ]
+    },
+    "activity_logs": {
+      ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+      ".write": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+      ".indexOn": [
+        "created_at",
+        "entity_type"
+      ]
     },
     "commands": {
-      ".read": "auth != null",
-      ".write": "auth != null"
+      ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+      ".write": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')"
     },
-    "site_analytics": {
-      ".read": "auth != null",
-      ".write": true,
-      ".indexOn": ["timestamp"]
+    "outreach": {
+      ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+      ".write": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+      "agent": {
+        ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+        ".write": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+        ".indexOn": [
+          "last_heartbeat"
+        ]
+      },
+      "stats": {
+        ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+        ".write": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')"
+      },
+      "rings": {
+        ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+        ".write": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')"
+      },
+      "activity": {
+        ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+        ".write": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+        ".indexOn": [
+          "ts"
+        ]
+      },
+      "log": {
+        ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+        ".write": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+        ".indexOn": [
+          "ts"
+        ]
+      },
+      "alerts": {
+        ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+        ".write": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+        ".indexOn": [
+          "ts"
+        ]
+      },
+      "funnel": {
+        ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+        ".write": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')"
+      },
+      "hot": {
+        ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+        ".write": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')"
+      },
+      "snapshots": {
+        ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+        ".write": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+        ".indexOn": [
+          ".key"
+        ]
+      },
+      "scorecard": {
+        ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+        ".write": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+        ".indexOn": [
+          ".key"
+        ]
+      },
+      "heatmap": {
+        ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+        ".write": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')"
+      },
+      "tpl_stats": {
+        ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+        ".write": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')"
+      },
+      "industries": {
+        ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+        ".write": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')"
+      },
+      "health": {
+        ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+        ".write": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+        ".indexOn": [
+          "ts"
+        ]
+      }
+    },
+    "invoices": {
+      ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+      ".write": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')"
     },
     "tracking": {
-      ".read": "auth != null",
+      ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
       ".write": true,
       "clicks": {
-        ".indexOn": ["ts", "tracking_id"],
+        ".indexOn": [
+          "ts",
+          "tracking_id"
+        ],
         "$item": {
           ".validate": "newData.hasChildren(['tracking_id', 'ts'])"
         }
       },
       "opens": {
-        ".indexOn": ["ts", "tracking_id"],
+        ".indexOn": [
+          "ts",
+          "tracking_id"
+        ],
         "$item": {
           ".validate": "newData.hasChildren(['tracking_id', 'ts'])"
         }
       },
       "unsubscribes": {
-        ".indexOn": ["ts", "tracking_id"],
+        ".indexOn": [
+          "ts",
+          "tracking_id"
+        ],
         "$item": {
           ".validate": "newData.hasChildren(['tracking_id', 'ts'])"
         }
       }
     },
-    "outreach": {
-      ".read": "auth != null",
-      ".write": "auth != null",
-      "agent": {
-        ".read": "auth != null",
-        ".write": "auth != null",
-        ".indexOn": ["last_heartbeat"]
-      },
-      "stats": {
-        ".read": "auth != null",
-        ".write": "auth != null"
-      },
-      "rings": {
-        ".read": "auth != null",
-        ".write": "auth != null"
-      },
-      "activity": {
-        ".read": "auth != null",
-        ".write": "auth != null",
-        ".indexOn": ["ts"]
-      },
-      "log": {
-        ".read": "auth != null",
-        ".write": "auth != null",
-        ".indexOn": ["ts"]
-      },
-      "alerts": {
-        ".read": "auth != null",
-        ".write": "auth != null",
-        ".indexOn": ["ts"]
-      },
-      "funnel": {
-        ".read": "auth != null",
-        ".write": "auth != null"
-      },
-      "hot": {
-        ".read": "auth != null",
-        ".write": "auth != null"
-      },
-      "snapshots": {
-        ".read": "auth != null",
-        ".write": "auth != null",
-        ".indexOn": [".key"]
-      },
-      "scorecard": {
-        ".read": "auth != null",
-        ".write": "auth != null",
-        ".indexOn": [".key"]
-      },
-      "heatmap": {
-        ".read": "auth != null",
-        ".write": "auth != null"
-      },
-      "tpl_stats": {
-        ".read": "auth != null",
-        ".write": "auth != null"
-      },
-      "industries": {
-        ".read": "auth != null",
-        ".write": "auth != null"
-      },
-      "health": {
-        ".read": "auth != null",
-        ".write": "auth != null",
-        ".indexOn": ["ts"]
+    "drone": {
+      ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+      ".write": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')"
+    },
+    "proposals": {
+      ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+      "$proposalId": {
+        ".write": "!data.exists()",
+        ".validate": "newData.hasChildren(['email','businessName','tier']) && newData.child('email').isString()"
       }
+    },
+    "proposal_emails": {
+      ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+      "$entryId": {
+        ".write": "!data.exists()",
+        ".validate": "newData.hasChildren(['email','proposalId']) && newData.child('email').isString()"
+      }
+    },
+    "onboarding": {
+      ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+      "$submissionId": {
+        ".write": "!data.exists()",
+        ".validate": "newData.hasChildren(['email','businessName']) && newData.child('email').isString()"
+      }
+    },
+    "audit-requests": {
+      ".read": "auth != null && (auth.token.email === 'ajayadesign@gmail.com' || auth.token.email === 'ajayadahal1000@gmail.com' || auth.token.email === 'chaulagainsanskriti83@gmail.com')",
+      ".indexOn": [
+        "status",
+        "submitted_at"
+      ],
+      "$requestId": {
+        ".write": "!data.exists()",
+        ".validate": "newData.hasChildren(['email', 'business', 'submitted_at']) && newData.child('email').isString() && newData.child('email').val().length < 256"
+      }
+    },
+    "referrals": {
+      ".read": true,
+      "$code": {
+        ".write": true,
+        ".validate": "newData.isNumber() || newData.hasChildren()"
+      }
+    },
+    "$other": {
+      ".read": false,
+      ".write": false
     }
   }
 }

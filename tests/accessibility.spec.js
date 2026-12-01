@@ -13,7 +13,7 @@ test('page loads with correct title', async ({ page }) => {
 test('hero section is visible', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('h1')).toBeVisible();
-  await expect(page.locator('h1')).toContainText('One Click Away');
+  await expect(page.locator('h1')).toContainText('Engineering Systems');
 });
 
 test('all nav links point to valid pages', async ({ page }) => {
@@ -208,6 +208,21 @@ test('axe accessibility audit — works page', async ({ page }) => {
 
 test('axe accessibility audit — contact page', async ({ page }) => {
   await page.goto('/contact/', { waitUntil: 'domcontentloaded' });
+  await page.evaluate(() => {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+  });
+  await page.waitForTimeout(700);
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
+    .analyze();
+  const critical = results.violations.filter(
+    v => v.impact === 'critical' || v.impact === 'serious'
+  );
+  expect(critical).toHaveLength(0);
+});
+
+test('axe accessibility audit — web page', async ({ page }) => {
+  await page.goto('/web/', { waitUntil: 'domcontentloaded' });
   await page.evaluate(() => {
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
   });

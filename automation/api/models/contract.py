@@ -48,6 +48,9 @@ class Contract(Base):
     clauses = Column(JSON, default=list)  # [{id, title, body, enabled}]
     custom_notes = Column(Text, default="")
 
+    # Payment tracking: [{id, amount, date, method, note, created_at}]
+    payments = Column(JSON, default=list)
+
     # Provider info
     provider_name = Column(String(200), default="AjayaDesign")
     provider_email = Column(String(200), default="ajayadesign@gmail.com")
