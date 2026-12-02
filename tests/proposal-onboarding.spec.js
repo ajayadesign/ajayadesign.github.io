@@ -246,7 +246,11 @@ test.describe('Client Onboarding', () => {
   });
 
   test('axe accessibility audit — onboarding', async ({ page }) => {
-    await page.goto('/onboarding/', { waitUntil: 'domcontentloaded' });
+    await page.goto('/onboarding/', { waitUntil: 'load' });
+    await page.waitForFunction(() => {
+      const panel = document.querySelector('.step-panel.active');
+      return panel && parseFloat(getComputedStyle(panel).opacity) >= 0.99;
+    });
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'])
       .analyze();

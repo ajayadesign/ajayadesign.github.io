@@ -135,8 +135,8 @@ test('portfolio links point to live sites', async ({ page }) => {
   expect(count).toBeGreaterThanOrEqual(4);
   for (let i = 0; i < count; i++) {
     const href = await links.nth(i).getAttribute('href');
-    // Each portfolio card links to a live site (custom domain or GitHub Pages)
-    expect(href).toMatch(/^https:\/\/(ajayadesign\.com|[a-z0-9-]+\.github\.io)\//);
+    // Each portfolio card links to a live site (custom domain, subdomain, or GitHub Pages)
+    expect(href).toMatch(/^https:\/\/(([a-z0-9-]+\.)?ajayadesign\.com|[a-z0-9-]+\.github\.io)\//);
     await expect(links.nth(i)).toHaveAttribute('rel', /noopener/);
   }
 });

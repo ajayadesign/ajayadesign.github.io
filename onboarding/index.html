@@ -52,6 +52,7 @@
     /* Step transitions */
     .step-panel { display: none; animation: stepIn 0.4s ease-out; }
     .step-panel.active { display: block; }
+    .step-panel[data-step="1"] { animation: none; }
     @keyframes stepIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
 
     /* Input styles */
