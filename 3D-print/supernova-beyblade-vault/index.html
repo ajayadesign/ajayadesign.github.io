@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUPERNOVA Orbital Vault — Beyblade X 3-Deck Case | AjayaDesign 3D Print</title>
+  <meta name="description" content="A custom 3D-printed tri-lobe sci-fi Beyblade X 3-on-3 tournament deck vault with a central 60° twist-to-unlock SUPERNOVA reactor core, 3 blooming armored lids, 3 spare Bit holsters, and zero-hardware assembly." />
+  <meta name="keywords" content="Beyblade X deck box, 3D printed Beyblade case, Supernova Beyblade vault, Bambu Lab P2S multi-color print, custom Beyblade X box, AjayaDesign 3D Print" />
+  <meta name="author" content="AjayaDesign" />
+  <meta name="robots" content="index, follow" />
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="canonical" href="https://ajayadesign.com/3D-print/supernova-beyblade-vault/" />
+  <meta name="theme-color" content="#0A0A0F" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content="SUPERNOVA Orbital Vault — Custom Beyblade X 3-Deck Case" />
+  <meta property="og:description" content="Twist the central SUPERNOVA reactor core 60° to unlock all 3 armored battle pods. Fits 3 Beyblade X tops + 3 spare Bits. Zero screws, zero magnets, 100% support-free." />
+  <meta property="og:type" content="product" />
+  <meta property="og:url" content="https://ajayadesign.com/3D-print/supernova-beyblade-vault/" />
+  <meta property="og:site_name" content="AjayaDesign" />
+  <meta property="og:image" content="https://ajayadesign.com/3D-print/supernova-beyblade-vault/media/hero_og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SUPERNOVA Orbital Vault — Custom Beyblade X 3-Deck Case" />
+  <meta name="twitter:description" content="Interactive 360° preview, printable parts breakdown & zero-hardware assembly guide." />
+  <meta name="twitter:image" content="https://ajayadesign.com/3D-print/supernova-beyblade-vault/media/hero_og.png" />
+
+  <!-- Product Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "SUPERNOVA Orbital Vault — Beyblade X 3-Deck Case",
+        "description": "Custom tri-lobe sci-fi Beyblade X 3-on-3 tournament deck box with a 60° twist-to-unlock SUPERNOVA ringed-planet reactor core, 3 independent blooming armored lids (01, 02, 03), 3 built-in spare Bit holsters, backpack carabiner loop, and zero-hardware snap/bayonet assembly.",
+        "image": "https://ajayadesign.com/3D-print/supernova-beyblade-vault/media/hero_og.png",
+        "brand": { "@type": "Brand", "name": "AjayaDesign" },
+        "sku": "AD-3DP-SUPERNOVA-V1",
+        "offers": {
+          "@type": "AggregateOffer",
+          "lowPrice": "19",
+          "highPrice": "65",
+          "priceCurrency": "USD",
+          "offerCount": "3",
+          "availability": "https://schema.org/InStock",
+          "url": "https://ajayadesign.com/3D-print/supernova-beyblade-vault/#order"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ajayadesign.com/" },
+          { "@type": "ListItem", "position": 2, "name": "3D Print", "item": "https://ajayadesign.com/3D-print/" },
+          { "@type": "ListItem", "position": 3, "name": "SUPERNOVA Orbital Vault", "item": "https://ajayadesign.com/3D-print/supernova-beyblade-vault/" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'amd-red': '#ED1C24',
+            'amd-red-text': '#FF6B6B',
+            'amd-red-btn': '#D91920',
+            'electric-blue': '#00D4FF',
+            'solar-yellow': '#FFD400',
+            'nebula-purple': '#7C3AED',
+            'surface': '#0A0A0F',
+            'surface-alt': '#111118',
+            'surface-card': '#16161F',
+            'border-dim': '#1E1E2A',
+            'neon-green': '#39FF14',
+          },
+          fontFamily: {
+            mono: ['"JetBrains Mono"', 'monospace'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(124, 58, 237, .05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 212, 0, .035) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    .gradient-line {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #FFD400, #7C3AED, #00D4FF, transparent);
+    }
+    .stage-frame {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
+      cursor: grab;
+    }
+    .stage-frame:active { cursor: grabbing; }
+    .stage-frame img {
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+    .tab-pill.active {
+      background: rgba(255, 212, 0, 0.14);
+      color: #FFD400;
+      border-color: rgba(255, 212, 0, 0.55);
+    }
+    .tier-card.selected {
+      border-color: #FFD400;
+      background: linear-gradient(135deg, rgba(255, 212, 0, 0.08), rgba(124, 58, 237, 0.08));
+      box-shadow: 0 0 0 1px rgba(255, 212, 0, 0.35);
+    }
+    .step-btn.active {
+      border-color: #FFD400;
+      background: rgba(255, 212, 0, 0.10);
+      color: #FFFFFF;
+    }
+    .part-toggle.active {
+      background: #FFD400;
+      color: #0A0A0F;
+      font-weight: 700;
+    }
+    input[type="range"].vault-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #FFD400 0%, #7C3AED 55%, #00D4FF 100%);
+      outline: none;
+    }
+    input[type="range"].vault-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #FFD400;
+      border: 3px solid #0A0A0F;
+      box-shadow: 0 0 12px rgba(255, 212, 0, 0.7);
+      cursor: pointer;
+    }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(6, 8, 14, 0.94);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .lightbox.open { display: flex; }
+  </style>
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-08QNJSTGZ2"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-08QNJSTGZ2');</script>
+  <link rel="stylesheet" href="../mobile-responsive.css" />
+</head>
+
+<body class="bg-surface text-gray-300 font-sans antialiased">
+
+  <!-- ═══════════ NAV ═══════════ -->
+  <nav class="fixed top-0 inset-x-0 z-50 bg-surface/85 backdrop-blur-lg border-b border-border-dim">
+    <div class="max-w-6xl mx-auto px-5 flex items-center justify-between h-16">
+      <a href="/3D-print/" class="flex items-center gap-2.5 shrink-0">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-solar-yellow shadow-[0_0_10px_#FFD400]"></span>
+        <span class="font-mono font-bold text-white text-sm tracking-tight">Ajaya<span class="text-amd-red-text">Design</span> <span class="text-gray-500 font-normal">/ 3D Print</span></span>
+      </a>
+      <div class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#viewer" class="hover:text-solar-yellow transition-colors">3D Preview</a>
+        <a href="#parts" class="hover:text-solar-yellow transition-colors">Printable Parts</a>
+        <a href="#assembly" class="hover:text-solar-yellow transition-colors">Assembly</a>
+        <a href="#engineering" class="hover:text-solar-yellow transition-colors">P2S Print Specs</a>
+        <a href="/3D-print/" class="text-gray-400 hover:text-white transition-colors">← All 3D Print</a>
+        <a href="#order" class="px-4 py-2 bg-solar-yellow text-surface rounded-lg font-mono text-xs font-bold hover:bg-yellow-300 transition-colors">
+          Order Vault
+        </a>
+      </div>
+      <a href="#order" class="md:hidden px-3.5 py-1.5 bg-solar-yellow text-surface rounded-lg font-mono text-xs font-bold">Order</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════ HERO PRODUCT STAGE ═══════════ -->
+  <section id="viewer" class="pt-24 pb-16 grid-bg">
+    <div class="max-w-6xl mx-auto px-5">
+      <!-- Breadcrumb -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6 text-xs font-mono text-gray-400">
+        <div>
+          <a href="/" class="hover:text-white">Home</a>
+          <span class="mx-2 text-gray-600">/</span>
+          <a href="/3D-print/" class="hover:text-white">3D Print</a>
+          <span class="mx-2 text-gray-600">/</span>
+          <span class="text-solar-yellow">SUPERNOVA Orbital Vault</span>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-nebula-purple/15 border border-nebula-purple/40 text-purple-300">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          IP-Protected Studio Renderer · Zero Mesh / STL Exposed
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- LEFT: INTERACTIVE 3D PRE-RENDERED VIEWER (7 cols) -->
+        <div class="lg:col-span-7 space-y-4">
+          <!-- Mode Switcher Pills -->
+          <div class="flex flex-wrap gap-2">
+            <button id="mode-orbit" class="tab-pill active px-4 py-2 rounded-lg border border-border-dim bg-surface-card font-mono text-xs transition-all">
+              🔄 360° Drag Orbit
+            </button>
+            <button id="mode-anim" class="tab-pill px-4 py-2 rounded-lg border border-border-dim bg-surface-card font-mono text-xs text-gray-300 hover:text-white transition-all">
+              ⚡ Twist · Bloom · Explode
+            </button>
+            <button id="mode-cutaway" class="tab-pill px-4 py-2 rounded-lg border border-border-dim bg-surface-card font-mono text-xs text-gray-300 hover:text-white transition-all">
+              🔬 Internal Cutaway
+            </button>
+          </div>
+
+          <!-- Stage Viewport -->
+          <div class="relative rounded-2xl overflow-hidden border border-border-dim bg-[#0F121D] shadow-2xl">
+            <!-- Panel A: 360 Turntable -->
+            <div id="panel-orbit" class="stage-frame relative aspect-[4/3] w-full flex items-center justify-center">
+              <img id="orbit-img" src="media/turntable/frame_00.webp" alt="SUPERNOVA Orbital Vault 360 degree interactive studio view" class="w-full h-full object-contain" />
+              <div id="orbit-hint" class="absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-surface/85 border border-solar-yellow/40 font-mono text-xs text-solar-yellow backdrop-blur-md pointer-events-none transition-opacity duration-500">
+                ↔ Drag left / right to orbit 360°
+              </div>
+              <div class="absolute top-3.5 right-3.5 flex items-center gap-2">
+                <span id="orbit-deg-badge" class="px-2.5 py-1 rounded-md bg-surface/80 border border-border-dim font-mono text-xs text-gray-300">0°</span>
+                <button id="orbit-spin-btn" class="px-3 py-1 rounded-md bg-surface/85 border border-solar-yellow/40 font-mono text-xs text-solar-yellow hover:bg-solar-yellow hover:text-surface transition-colors">
+                  ▶ Auto-Spin
+                </button>
+              </div>
+            </div>
+
+            <!-- Panel B: Kinematic Twist / Bloom / Explode Scrubber -->
+            <div id="panel-anim" class="hidden relative aspect-[4/3] w-full flex items-center justify-center bg-[#0F121D]">
+              <img id="anim-img" src="media/anim/step_00.webp" alt="SUPERNOVA Orbital Vault twist unlock, blooming lids, and exploded assembly animation" class="w-full h-full object-contain" />
+              <div class="absolute top-3.5 right-3.5">
+                <button id="anim-play-btn" class="px-3 py-1.5 rounded-md bg-solar-yellow text-surface font-mono text-xs font-bold hover:bg-yellow-300 transition-colors">
+                  ▶ Play Sequence
+                </button>
+              </div>
+            </div>
+
+            <!-- Panel C: Internal Engineering Cutaway -->
+            <div id="panel-cutaway" class="hidden relative aspect-[4/3] w-full flex items-center justify-center bg-[#0F121D]">
+              <img id="cutaway-img" src="media/cutaway.webp" alt="SUPERNOVA Orbital Vault internal cross-section showing bayonet core, locking claw, Beyblade headroom, and double-shear hinge" class="w-full h-full object-contain cursor-zoom-in" onclick="openLightbox('media/cutaway.webp', 'XZ Cross-Section — 45° Conical Bayonet Core, Star-Claw Deadbolt, Beyblade X Headroom & Double-Shear Hinge')" />
+            </div>
+          </div>
+
+          <!-- Interactive Scrubber Controls (shown for Anim mode, always reachable) -->
+          <div id="anim-controls" class="hidden p-4 rounded-xl bg-surface-card border border-border-dim space-y-3">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-mono text-xs text-gray-400">MECHANISM &amp; EXPLODED SCRUBBER</span>
+              <span id="anim-state-label" class="font-mono text-xs font-bold text-solar-yellow">LOCKED (0°)</span>
+            </div>
+            <input id="anim-slider" type="range" min="0" max="24" value="0" class="vault-slider w-full" aria-label="Mechanism and exploded assembly scrubber" />
+            <div class="grid grid-cols-4 gap-2">
+              <button class="anim-preset px-2.5 py-1.5 rounded-lg bg-surface-alt border border-border-dim font-mono text-[11px] hover:border-solar-yellow/60 hover:text-white transition-colors" data-step="0">🔒 Locked</button>
+              <button class="anim-preset px-2.5 py-1.5 rounded-lg bg-surface-alt border border-border-dim font-mono text-[11px] hover:border-solar-yellow/60 hover:text-white transition-colors" data-step="7">⚡ Twist 60°</button>
+              <button class="anim-preset px-2.5 py-1.5 rounded-lg bg-surface-alt border border-border-dim font-mono text-[11px] hover:border-solar-yellow/60 hover:text-white transition-colors" data-step="16">🚀 Open Deck</button>
+              <button class="anim-preset px-2.5 py-1.5 rounded-lg bg-surface-alt border border-border-dim font-mono text-[11px] hover:border-solar-yellow/60 hover:text-white transition-colors" data-step="24">🧩 Exploded</button>
+            </div>
+          </div>
+
+          <!-- Quick Visual Strip -->
+          <div class="grid grid-cols-3 gap-3">
+            <button onclick="switchMode('orbit')" class="group relative rounded-xl overflow-hidden border border-border-dim bg-surface-card hover:border-solar-yellow/60 transition-all text-left">
+              <img src="media/turntable/frame_04.webp" alt="Closed Vault isometric" class="w-full h-24 object-cover group-hover:scale-105 transition-transform" />
+              <span class="block px-2.5 py-1.5 font-mono text-[11px] text-gray-300">360° Closed Armor</span>
+            </button>
+            <button onclick="switchMode('anim'); setAnimStep(16);" class="group relative rounded-xl overflow-hidden border border-border-dim bg-surface-card hover:border-solar-yellow/60 transition-all text-left">
+              <img src="media/anim/step_16.webp" alt="Blooming open battle deck" class="w-full h-24 object-cover group-hover:scale-105 transition-transform" />
+              <span class="block px-2.5 py-1.5 font-mono text-[11px] text-gray-300">Blooming Battle Deck</span>
+            </button>
+            <button onclick="switchMode('anim'); setAnimStep(24);" class="group relative rounded-xl overflow-hidden border border-border-dim bg-surface-card hover:border-solar-yellow/60 transition-all text-left">
+              <img src="media/anim/step_24.webp" alt="Exploded assembly view" class="w-full h-24 object-cover group-hover:scale-105 transition-transform" />
+              <span class="block px-2.5 py-1.5 font-mono text-[11px] text-gray-300">Exploded Assembly</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT: PRODUCT DETAILS & ORDER PANEL (5 cols) -->
+        <div id="order" class="lg:col-span-5 p-6 sm:p-7 rounded-2xl bg-surface-card border border-border-dim space-y-6">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-full bg-solar-yellow/15 border border-solar-yellow/40 text-solar-yellow font-mono text-[11px] font-bold">NEW · ORIGINAL CAD</span>
+              <span class="px-2.5 py-1 rounded-full bg-neon-green/10 border border-neon-green/35 text-neon-green font-mono text-[11px]">0% SUPPORTS</span>
+              <span class="px-2.5 py-1 rounded-full bg-electric-blue/10 border border-electric-blue/35 text-electric-blue font-mono text-[11px]">ZERO HARDWARE</span>
+            </div>
+            <h1 class="font-mono font-bold text-2xl sm:text-3xl text-white leading-tight">
+              SUPERNOVA <span class="text-solar-yellow">Orbital Vault</span>
+            </h1>
+            <p class="mt-2 text-sm text-gray-400 leading-relaxed">
+              Forget boring rectangular deck bricks. This <strong class="text-white">tri-lobe sci-fi reactor vault</strong> holds a full 3-on-3 <strong class="text-white">Beyblade X</strong> tournament deck plus <strong class="text-white">3 spare Bits</strong> — locked by a central rotating <strong class="text-solar-yellow">SUPERNOVA</strong> planetary core that unlocks all 3 armored wings with one 60° twist.
+            </p>
+          </div>
+
+          <!-- Highlight Metrics -->
+          <div class="grid grid-cols-2 gap-2.5 font-mono text-xs">
+            <div class="p-3 rounded-xl bg-surface-alt border border-border-dim">
+              <div class="text-gray-500 text-[10px]">BEYBLADE X CAPACITY</div>
+              <div class="text-white font-bold mt-0.5">3 Tops + 3 Spare Bits</div>
+            </div>
+            <div class="p-3 rounded-xl bg-surface-alt border border-border-dim">
+              <div class="text-gray-500 text-[10px]">LOCK MECHANISM</div>
+              <div class="text-solar-yellow font-bold mt-0.5">60° Twist Click-Core</div>
+            </div>
+            <div class="p-3 rounded-xl bg-surface-alt border border-border-dim">
+              <div class="text-gray-500 text-[10px]">SCREWS / MAGNETS</div>
+              <div class="text-neon-green font-bold mt-0.5">None — 100% Printed</div>
+            </div>
+            <div class="p-3 rounded-xl bg-surface-alt border border-border-dim">
+              <div class="text-gray-500 text-[10px]">BAY CLEARANCE</div>
+              <div class="text-electric-blue font-bold mt-0.5">Ø60.0 × 46.0 mm</div>
+            </div>
+          </div>
+
+          <!-- Selectable Edition Tiers -->
+          <div class="space-y-2.5">
+            <p class="font-mono text-xs text-gray-400 uppercase tracking-wider">Choose Edition</p>
+
+            <button type="button" class="tier-card selected w-full text-left p-4 rounded-xl border border-border-dim bg-surface-alt transition-all"
+              data-tier="Finished 4-Color Printed Vault ($49)"
+              data-price="$49"
+              data-subject="Order: SUPERNOVA Orbital Vault (Finished 4-Color Print - $49)"
+              data-body="Hi AjayaDesign! I'd like to order the finished 4-color 3D-printed SUPERNOVA Orbital Vault ($49).%0A%0AColor Preference (Default: Obsidian Black / Solar Yellow / Starlight White / Nebula Purple):%0AShipping City/ZIP:%0AQuantity: 1">
+              <div class="flex items-center justify-between">
+                <span class="font-mono font-bold text-white text-sm">Finished 4-Color Printed Vault</span>
+                <span class="font-mono font-black text-solar-yellow text-lg">$49</span>
+              </div>
+              <p class="text-xs text-gray-400 mt-1">Printed on Bambu Lab P2S in Matte Black, Solar Yellow, White &amp; Nebula Purple, assembled &amp; QC-tested.</p>
+            </button>
+
+            <button type="button" class="tier-card w-full text-left p-4 rounded-xl border border-border-dim bg-surface-alt transition-all"
+              data-tier="Custom Kid's Name / Emblem Edition ($65)"
+              data-price="$65"
+              data-subject="Order: Custom Name/Emblem Orbital Vault ($65)"
+              data-body="Hi AjayaDesign! I'd like to order a Custom Name/Emblem Beyblade X Orbital Vault ($65).%0A%0ACustom Name / Team Name on Reactor Dial:%0AColor Palette (up to 4 colors):%0AShipping City/ZIP:">
+              <div class="flex items-center justify-between">
+                <span class="font-mono font-bold text-white text-sm">Custom Name / Emblem Edition</span>
+                <span class="font-mono font-black text-electric-blue text-lg">$65</span>
+              </div>
+              <p class="text-xs text-gray-400 mt-1">Your kid's custom name &amp; custom 4-color palette engineered onto the rotating reactor dial + printed to order.</p>
+            </button>
+
+            <button type="button" class="tier-card w-full text-left p-4 rounded-xl border border-border-dim bg-surface-alt transition-all"
+              data-tier="Private Personal-Use 3MF Pack ($19)"
+              data-price="$19"
+              data-subject="Order: SUPERNOVA Orbital Vault Private 3MF License ($19)"
+              data-body="Hi AjayaDesign! I'd like to purchase the private personal-use Bambu Studio 3MF pack ($19) for my 3D printer.%0A%0APrinter Model (e.g. Bambu Lab P2S / P1S / X1C / A1):%0AEmail for private file delivery:">
+              <div class="flex items-center justify-between">
+                <span class="font-mono font-bold text-white text-sm">Private Bambu Studio 3MF License</span>
+                <span class="font-mono font-black text-neon-green text-lg">$19</span>
+              </div>
+              <p class="text-xs text-gray-400 mt-1">Private direct delivery after purchase: 3-plate Bambu Studio 3MF + 25-Min Fit Test Kit 3MF. Never distributed free.</p>
+            </button>
+          </div>
+
+          <!-- Live CTA -->
+          <div class="space-y-2.5 pt-1">
+            <a id="order-cta" href="mailto:aj@ajayadesign.com?subject=Order:%20SUPERNOVA%20Orbital%20Vault%20(Finished%204-Color%20Print%20-%20$49)&body=Hi%20AjayaDesign!%20I'd%20like%20to%20order%20the%20finished%204-color%203D-printed%20SUPERNOVA%20Orbital%20Vault%20($49).%0A%0AColor%20Preference%20(Default:%20Obsidian%20Black%20/%20Solar%20Yellow%20/%20Starlight%20White%20/%20Nebula%20Purple):%0AShipping%20City/ZIP:%0AQuantity:%201"
+               class="flex items-center justify-center gap-2 w-full py-3.5 px-5 rounded-xl bg-solar-yellow text-surface font-mono font-bold text-sm hover:bg-yellow-300 transition-all shadow-[0_10px_30px_rgba(255,212,0,0.2)]">
+              🚀 Order Finished 4-Color Printed Vault — $49
+            </a>
+            <a href="/contact/" class="block text-center py-2.5 px-4 rounded-xl border border-border-dim text-gray-300 font-mono text-xs hover:border-electric-blue/50 hover:text-white transition-colors">
+              Need custom colors, team bulk order, or questions? Contact AjayaDesign →
+            </a>
+          </div>
+
+          <!-- AMS Filament Swatches -->
+          <div class="pt-3 border-t border-border-dim">
+            <p class="font-mono text-[11px] text-gray-500 mb-2">DEFAULT 4-SLOT AMS PALETTE</p>
+            <div class="flex flex-wrap gap-2 text-[11px] font-mono">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-alt border border-border-dim"><span class="w-3 h-3 rounded-full bg-[#1B1D24] border border-gray-500"></span>Obsidian Black</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-alt border border-border-dim"><span class="w-3 h-3 rounded-full bg-[#FFD400]"></span>Solar Yellow</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-alt border border-border-dim"><span class="w-3 h-3 rounded-full bg-[#F4F6FA]"></span>Starlight White</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-alt border border-border-dim"><span class="w-3 h-3 rounded-full bg-[#6E2CF2]"></span>Nebula Purple</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="gradient-line"></div>
+
+  <!-- ═══════════ EVERY PRINTABLE PART BREAKDOWN ═══════════ -->
+  <section id="parts" class="py-20 bg-surface-alt">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <p class="font-mono text-solar-yellow text-xs tracking-widest uppercase mb-2">// Modular Engineering Breakdown</p>
+          <h2 class="font-mono font-bold text-3xl sm:text-4xl text-white">Every Printable Part <span class="text-solar-yellow">(9 Components)</span></h2>
+          <p class="text-gray-400 text-sm mt-2 max-w-2xl">
+            Every component is precision-engineered for <strong class="text-white">zero supports</strong> and <strong class="text-white">face-down textured PEI multi-color graphics</strong> (only 4 color layers = minimal AMS purge waste!). Toggle any card between <span class="text-solar-yellow">3D View</span> and <span class="text-electric-blue">Print Bed Orientation</span>.
+          </p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="setAllPartModes('asm')" class="px-3.5 py-2 rounded-lg bg-surface-card border border-border-dim font-mono text-xs text-gray-300 hover:border-solar-yellow hover:text-white transition-colors">All: 3D View</button>
+          <button onclick="setAllPartModes('print')" class="px-3.5 py-2 rounded-lg bg-surface-card border border-border-dim font-mono text-xs text-gray-300 hover:border-electric-blue hover:text-white transition-colors">All: Print Bed</button>
+        </div>
+      </div>
+
+      <div id="parts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Injected cleanly via JS from structured part specs -->
+      </div>
+    </div>
+  </section>
+
+  <div class="gradient-line"></div>
+
+  <!-- ═══════════ INTERACTIVE 5-STEP ASSEMBLY WALKTHROUGH ═══════════ -->
+  <section id="assembly" class="py-20 grid-bg">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="font-mono text-electric-blue text-xs tracking-widest uppercase mb-2">// 2-Minute Zero-Hardware Build</p>
+        <h2 class="font-mono font-bold text-3xl sm:text-4xl text-white">Step-by-Step <span class="text-electric-blue">Assembly Guide</span></h2>
+        <p class="text-gray-400 text-sm mt-2">No M3 screws, no heat-set inserts, no neodymium magnets, and no superglue. Every joint snaps, slides, or twist-locks straight off the printer.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Assembly Visual -->
+        <div class="lg:col-span-7">
+          <div class="relative rounded-2xl overflow-hidden border border-border-dim bg-[#0F121D] shadow-2xl">
+            <img id="asm-img" src="media/assembly/asm_01.webp" alt="Assembly step visual" class="w-full aspect-[4/3] object-contain cursor-zoom-in" onclick="openLightbox(this.src, 'Step ' + ASM_STEPS[curStep].num + ' — ' + ASM_STEPS[curStep].title)" />
+            <div class="absolute bottom-4 inset-x-4 flex items-center justify-between">
+              <button id="asm-prev" class="px-3.5 py-2 rounded-lg bg-surface/85 border border-border-dim font-mono text-xs text-white hover:border-solar-yellow transition-colors">← Prev</button>
+              <span id="asm-counter" class="px-3 py-1 rounded-full bg-surface/85 border border-solar-yellow/40 font-mono text-xs text-solar-yellow">Step 1 / 5</span>
+              <button id="asm-next" class="px-3.5 py-2 rounded-lg bg-solar-yellow text-surface font-mono text-xs font-bold hover:bg-yellow-300 transition-colors">Next →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step Selector List -->
+        <div class="lg:col-span-5 space-y-3">
+          <div id="asm-steps-list" class="space-y-2.5"></div>
+          <div class="p-4 rounded-xl bg-surface-card border border-neon-green/30 mt-4">
+            <div class="font-mono text-xs text-neon-green font-bold mb-1">✓ VERIFIED ASSEMBLY TOLERANCES</div>
+            <p id="asm-tolerance-note" class="text-xs text-gray-400 leading-relaxed">
+              0.30 mm XY slip clearance seats the Solar Yellow deck cleanly inside the outer Obsidian armor lip without binding.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="gradient-line"></div>
+
+  <!-- ═══════════ BAMBU LAB P2S PRINT LAYOUT & ENGINEERING PROOF ═══════════ -->
+  <section id="engineering" class="py-20 bg-surface-alt">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="font-mono text-neon-green text-xs tracking-widest uppercase mb-2">// Engineered &amp; Simulated Before First Layer</p>
+        <h2 class="font-mono font-bold text-3xl sm:text-4xl text-white">Bambu Lab P2S <span class="text-neon-green">Print Architecture</span></h2>
+        <p class="text-gray-400 text-sm mt-2">Optimized for 256 × 256 × 256 mm plates with zero supports, zero cutter-zone collisions, and minimal AMS filament swaps.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+        <div class="rounded-2xl overflow-hidden border border-border-dim bg-surface-card">
+          <img src="media/emblem_deck.webp" alt="SUPERNOVA Reactor Dial emblem and Solar Yellow interior deck close-up" class="w-full h-72 object-cover cursor-zoom-in" onclick="openLightbox('media/emblem_deck.webp', 'Face-Down Textured PEI Multi-Color Art — Minimum Stroke ≥ 1.0 mm for 0.4 mm Nozzle')" />
+          <div class="p-5">
+            <h3 class="font-mono font-bold text-white text-base">Razor-Sharp Face-Down Multi-Color Art</h3>
+            <p class="text-xs text-gray-400 mt-1.5 leading-relaxed">
+              Every line of the SUPERNOVA ringed-planet emblem, orbiting moons, 4-point stars, and deck badges is engineered at <strong class="text-white">≥ 1.0 mm trace width</strong> (2.5× nozzle width) and inlaid <strong class="text-white">0.80 mm deep (4 layers)</strong> flat on the textured PEI bed — eliminating vertical wall overhangs and saving hundreds of grams of AMS purge waste.
+            </p>
+          </div>
+        </div>
+
+        <div class="rounded-2xl overflow-hidden border border-border-dim bg-surface-card">
+          <img src="media/p2s_plates.webp" alt="Bambu Lab P2S 3-plate build layout plus 25-minute Fit Test Kit plate" class="w-full h-72 object-cover cursor-zoom-in" onclick="openLightbox('media/p2s_plates.webp', 'Bambu Lab P2S 256×256 mm Build Plates (3 Production Plates + 25-Min Fit Test Kit)')" />
+          <div class="p-5">
+            <h3 class="font-mono font-bold text-white text-base">3 Production Plates + 25-Min Fit Test Kit</h3>
+            <p class="text-xs text-gray-400 mt-1.5 leading-relaxed">
+              <strong class="text-white">Plate 1</strong> prints the Main Hull in solid Obsidian Black (0 swaps). <strong class="text-white">Plate 2</strong> prints all 3 Lids + SUPERNOVA Dial face-down (~10 total swaps!). <strong class="text-white">Plate 3</strong> prints the Yellow Deck, Bayonet Cap &amp; 4 Horizontal Pins (3 + 1 spare). Every part stays &gt;20 mm apart and clear of the Bambu cutter zone.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Automated CAD Verification Scorecard -->
+      <div class="p-6 rounded-2xl bg-surface-card border border-border-dim">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <h3 class="font-mono font-bold text-white text-sm uppercase tracking-wider">Automated Geometric &amp; Kinematic Verification Scorecard</h3>
+          <span class="px-3 py-1 rounded-full bg-neon-green/15 border border-neon-green/40 text-neon-green font-mono text-xs font-bold">11 / 11 CHECKS PASSED</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs font-mono">
+          <div class="p-3.5 rounded-xl bg-surface-alt border border-border-dim">
+            <div class="text-neon-green font-bold">✓ Watertight 2-Manifold</div>
+            <p class="text-gray-400 mt-1 font-sans">Every part &amp; AMS color shell verified mathematically watertight with zero internal overlaps.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-surface-alt border border-border-dim">
+            <div class="text-neon-green font-bold">✓ 0°→60° Lock &amp; Click</div>
+            <p class="text-gray-400 mt-1 font-sans">Simulated every 5°: deadbolts all 3 lids at 0°, hard-stops at 60°, XY spring clicks at 30°.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-surface-alt border border-border-dim">
+            <div class="text-neon-green font-bold">✓ 0°→130° Lid Swing</div>
+            <p class="text-gray-400 mt-1 font-sans">All 3 armored lids swing open 130° with 0.00 mm³ collision against base, deck, dial &amp; pins.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-surface-alt border border-border-dim">
+            <div class="text-neon-green font-bold">✓ Beyblade X Fit Proof</div>
+            <p class="text-gray-400 mt-1 font-sans">Verified with 3 virtual oversize Ø56×42 mm Beyblades &amp; 3 Ø16×26 mm spare Bits inside.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer class="border-t border-border-dim py-10 bg-surface">
+    <div class="max-w-6xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-gray-500">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-solar-yellow"></span>
+        <span class="text-white font-bold">AjayaDesign</span>
+        <span>· SUPERNOVA Orbital Vault (All Rights Reserved — Original Parametric CAD)</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="/3D-print/" class="hover:text-white transition-colors">3D Print Academy</a>
+        <a href="/3D-print/gallery/" class="hover:text-white transition-colors">Gallery</a>
+        <a href="/contact/" class="hover:text-white transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <button class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 text-white text-2xl flex items-center justify-center hover:bg-white/20" aria-label="Close lightbox">&times;</button>
+    <div class="max-w-5xl w-full text-center" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="Enlarged studio render" class="max-h-[82vh] mx-auto rounded-xl border border-border-dim shadow-2xl" />
+      <p id="lightbox-cap" class="mt-3 font-mono text-xs text-solar-yellow"></p>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. Preload & Drive Interactive 360° Drag-to-Orbit Viewer (Zero Mesh!)
+    // =========================================================================
+    const ORBIT_FRAMES = 36;
+    const ANIM_FRAMES = 25;
+    let orbitIdx = 0;
+    let animIdx = 0;
+    let orbitSpinTimer = null;
+    let animPlayTimer = null;
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartIdx = 0;
+
+    const orbitImg = document.getElementById('orbit-img');
+    const orbitDegBadge = document.getElementById('orbit-deg-badge');
+    const orbitHint = document.getElementById('orbit-hint');
+    const orbitSpinBtn = document.getElementById('orbit-spin-btn');
+    const panelOrbit = document.getElementById('panel-orbit');
+
+    const animImg = document.getElementById('anim-img');
+    const animSlider = document.getElementById('anim-slider');
+    const animStateLabel = document.getElementById('anim-state-label');
+    const animPlayBtn = document.getElementById('anim-play-btn');
+
+    const pad2 = n => String(n).padStart(2, '0');
+    const orbitSrc = i => `media/turntable/frame_${pad2(((i % ORBIT_FRAMES) + ORBIT_FRAMES) % ORBIT_FRAMES)}.webp`;
+    const animSrc = i => `media/anim/step_${pad2(Math.max(0, Math.min(ANIM_FRAMES - 1, i)))}.webp`;
+
+    // Warm browser cache smoothly in background
+    window.addEventListener('load', () => {
+      for (let i = 1; i < ORBIT_FRAMES; i++) { const im = new Image(); im.src = orbitSrc(i); }
+      for (let i = 0; i < ANIM_FRAMES; i++) { const im = new Image(); im.src = animSrc(i); }
+    });
+
+    function setOrbitFrame(idx) {
+      orbitIdx = ((idx % ORBIT_FRAMES) + ORBIT_FRAMES) % ORBIT_FRAMES;
+      orbitImg.src = orbitSrc(orbitIdx);
+      orbitDegBadge.textContent = `${orbitIdx * 10}°`;
+    }
+
+    function stopAutoSpin() {
+      if (orbitSpinTimer) { clearInterval(orbitSpinTimer); orbitSpinTimer = null; }
+      orbitSpinBtn.textContent = '▶ Auto-Spin';
+    }
+
+    orbitSpinBtn.addEventListener('click', () => {
+      if (orbitSpinTimer) {
+        stopAutoSpin();
+      } else {
+        orbitHint.style.opacity = '0';
+        orbitSpinBtn.textContent = '⏸ Pause';
+        orbitSpinTimer = setInterval(() => setOrbitFrame(orbitIdx + 1), 95);
+      }
+    });
+
+    function onDragStart(clientX) {
+      isDragging = true;
+      dragStartX = clientX;
+      dragStartIdx = orbitIdx;
+      orbitHint.style.opacity = '0';
+      stopAutoSpin();
+    }
+    function onDragMove(clientX) {
+      if (!isDragging) return;
+      const dx = clientX - dragStartX;
+      const deltaFrames = Math.round(dx / 12);
+      setOrbitFrame(dragStartIdx + deltaFrames);
+    }
+    function onDragEnd() { isDragging = false; }
+
+    panelOrbit.addEventListener('mousedown', e => onDragStart(e.clientX));
+    window.addEventListener('mousemove', e => onDragMove(e.clientX));
+    window.addEventListener('mouseup', onDragEnd);
+    panelOrbit.addEventListener('touchstart', e => onDragStart(e.touches[0].clientX), { passive: true });
+    window.addEventListener('touchmove', e => { if (isDragging) onDragMove(e.touches[0].clientX); }, { passive: true });
+    window.addEventListener('touchend', onDragEnd);
+
+    // =========================================================================
+    // 2. Interactive Twist · Bloom · Explode Scrubber
+    // =========================================================================
+    function getAnimLabel(step) {
+      if (step === 0) return 'LOCKED (0° — Deadbolted)';
+      if (step < 7) return `TWISTING CORE (${Math.round((step / 7) * 60)}°)`;
+      if (step === 7) return 'UNLOCKED (60° CLICK!)';
+      if (step <= 16) return `BLOOMING BATTLE DECK (${Math.round(((step - 7) / 9) * 120)}°)`;
+      return `EXPLODED ASSEMBLY (${Math.round(((step - 16) / 8) * 100)}%)`;
+    }
+
+    function setAnimStep(step) {
+      animIdx = Math.max(0, Math.min(ANIM_FRAMES - 1, Number(step)));
+      animImg.src = animSrc(animIdx);
+      animSlider.value = animIdx;
+      animStateLabel.textContent = getAnimLabel(animIdx);
+    }
+
+    animSlider.addEventListener('input', e => {
+      stopAnimPlay();
+      setAnimStep(e.target.value);
+    });
+
+    document.querySelectorAll('.anim-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        stopAnimPlay();
+        setAnimStep(btn.dataset.step);
+      });
+    });
+
+    function stopAnimPlay() {
+      if (animPlayTimer) { clearInterval(animPlayTimer); animPlayTimer = null; }
+      animPlayBtn.textContent = '▶ Play Sequence';
+    }
+
+    animPlayBtn.addEventListener('click', () => {
+      if (animPlayTimer) {
+        stopAnimPlay();
+      } else {
+        animPlayBtn.textContent = '⏸ Pause';
+        let dir = animIdx >= ANIM_FRAMES - 1 ? -1 : 1;
+        animPlayTimer = setInterval(() => {
+          const next = animIdx + dir;
+          if (next >= ANIM_FRAMES - 1) { setAnimStep(ANIM_FRAMES - 1); dir = -1; }
+          else if (next <= 0) { setAnimStep(0); dir = 1; }
+          else { setAnimStep(next); }
+        }, 145);
+      }
+    });
+
+    // =========================================================================
+    // 3. Hero Mode Tabs
+    // =========================================================================
+    function switchMode(mode) {
+      stopAutoSpin();
+      stopAnimPlay();
+      ['orbit', 'anim', 'cutaway'].forEach(m => {
+        document.getElementById(`panel-${m}`).classList.toggle('hidden', m !== mode);
+        document.getElementById(`mode-${m}`).classList.toggle('active', m === mode);
+      });
+      document.getElementById('anim-controls').classList.toggle('hidden', mode !== 'anim');
+    }
+    document.getElementById('mode-orbit').addEventListener('click', () => switchMode('orbit'));
+    document.getElementById('mode-anim').addEventListener('click', () => switchMode('anim'));
+    document.getElementById('mode-cutaway').addEventListener('click', () => switchMode('cutaway'));
+
+    // =========================================================================
+    // 4. Edition Selector -> Live Order CTA
+    // =========================================================================
+    const orderCta = document.getElementById('order-cta');
+    document.querySelectorAll('.tier-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.tier-card').forEach(c => c.classList.remove('selected'));
+        card.classList.add('selected');
+        orderCta.href = `mailto:aj@ajayadesign.com?subject=${encodeURIComponent(card.dataset.subject)}&body=${card.dataset.body}`;
+        orderCta.textContent = `🚀 Order ${card.dataset.tier.split(' (')[0]} — ${card.dataset.price}`;
+      });
+    });
+
+    // =========================================================================
+    // 5. Every Printable Part Cards (With Live 3D / Print Bed Toggle)
+    // =========================================================================
+    const PARTS_DATA = [
+      {
+        slug: 'base_hull',
+        name: '1. Main Orbital Hull',
+        plate: 'Plate 1 · Solid Black',
+        weight: '~316 g PLA · 0 Swaps',
+        dims: '186 × 197 × 55.2 mm',
+        desc: 'Sculpted tri-lobe chassis with 3 stepped Beyblade X bays (Ø60 mm), 3 Spare Bit holsters (Ø17.4 mm), dual finger-scoops, 45° waist armor groove, backpack carabiner loop & double-shear hinge knuckles.',
+        colors: ['#1B1D24'],
+      },
+      {
+        slug: 'supernova_dial',
+        name: '2. SUPERNOVA Reactor Dial',
+        plate: 'Plate 2 · Face-Down PEI',
+        weight: '~16 g PLA · 4 Color Layers',
+        dims: 'Ø72 × 56.6 mm',
+        desc: 'Rotating planetary core featuring the flush multi-color SUPERNOVA ringed-planet emblem, knurled grip bezel, 3 Star-Claw deadbolts, rotational stop pins & solid bayonet spindle.',
+        colors: ['#1B1D24', '#FFD400', '#F4F6FA', '#6E2CF2'],
+      },
+      {
+        slug: 'lid_01',
+        name: '3. Armored Wing Lid 01',
+        plate: 'Plate 2 · Face-Down PEI',
+        weight: '~13 g PLA · 0.00 mm² Overhang',
+        dims: '84 × 113 × 14.3 mm',
+        desc: 'Dedicated Pod 01 armor lid with crisp inlaid "01" badge, ringed planet art, Bit-bay star icon, flush locking tongue & 43° self-supporting hinge gusset.',
+        colors: ['#1B1D24', '#FFD400', '#F4F6FA', '#6E2CF2'],
+      },
+      {
+        slug: 'lid_02',
+        name: '4. Armored Wing Lid 02',
+        plate: 'Plate 2 · Face-Down PEI',
+        weight: '~13 g PLA · 0.00 mm² Overhang',
+        dims: '84 × 113 × 14.3 mm',
+        desc: 'Dedicated Pod 02 armor lid — every pod carries its true tournament deck number (01, 02, 03) and swings open 130° outward independently.',
+        colors: ['#1B1D24', '#FFD400', '#F4F6FA', '#6E2CF2'],
+      },
+      {
+        slug: 'lid_03',
+        name: '5. Armored Wing Lid 03',
+        plate: 'Plate 2 · Face-Down PEI',
+        weight: '~13 g PLA · 0.00 mm² Overhang',
+        dims: '84 × 113 × 14.3 mm',
+        desc: 'Dedicated Pod 03 armor lid with 9.6 mm internal headroom so even tall 44 mm Beyblade X combos clear cleanly with zero rattle.',
+        colors: ['#1B1D24', '#FFD400', '#F4F6FA', '#6E2CF2'],
+      },
+      {
+        slug: 'deck_insert',
+        name: '6. Solar Yellow Deck Insert',
+        plate: 'Plate 3 · Face-Down PEI',
+        weight: '~10 g PLA · Single Solid Piece',
+        dims: '159 × 168 × 2.35 mm',
+        desc: 'Snap-in high-contrast tournament deck tray with Nebula Purple bay rings, bold 1 / 2 / 3 slot numbers & Obsidian Bit-holster bezels.',
+        colors: ['#FFD400', '#6E2CF2', '#1B1D24'],
+      },
+      {
+        slug: 'bottom_core_cap',
+        name: '7. Conical Bayonet Core Cap',
+        plate: 'Plate 3 · Upside-Down Flat',
+        weight: '~2.1 g PLA · XY Click Springs',
+        dims: 'Ø33.1 × 9.6 mm',
+        desc: 'Self-centering 45° conical twist-lock collar with 3 XY-plane compliant cantilever spring arms that produce a crisp tactile CLICK at 0° Locked and 60° Open.',
+        colors: ['#6E2CF2'],
+      },
+      {
+        slug: 'hinge_pins',
+        name: '8. Horizontal Hinge Pins (3 + 1 Spare)',
+        plate: 'Plate 3 · Flat D-Profile',
+        weight: '~1.0 g PLA · Longitudinal Grain',
+        dims: 'Ø3.6 × 39.0 mm (×4)',
+        desc: 'Printed horizontally on a D-flat bottom so continuous extruded fibers run full length (10× stronger than vertical pins) with a chamfered lead-in & retention rib.',
+        colors: ['#FFD400'],
+      },
+      {
+        slug: 'fit_test_kit',
+        name: '9. 25-Min Physical Fit Test Kit',
+        plate: 'Bonus Plate · 1-Plate Check',
+        weight: '~32 g PLA · ~25 Min Print',
+        dims: '6 Verification Coupons',
+        desc: 'Compact test plate verifying Ø60 mm Beyblade & Ø17.4 mm Bit fit, horizontal hinge pin swing, 60° twist-lock deadbolt, and conical bayonet cap before printing the full vault.',
+        colors: ['#1B1D24', '#FFD400', '#6E2CF2'],
+      },
+    ];
+
+    const partsGrid = document.getElementById('parts-grid');
+    PARTS_DATA.forEach(p => {
+      const swatches = p.colors.map(c => `<span class="w-3 h-3 rounded-full border border-white/25 inline-block" style="background:${c}"></span>`).join('');
+      const card = document.createElement('div');
+      card.className = 'rounded-2xl overflow-hidden bg-surface-card border border-border-dim hover:border-solar-yellow/40 transition-all flex flex-col';
+      card.innerHTML = `
+        <div class="relative bg-[#0F121D] aspect-[4/3] overflow-hidden">
+          <img id="part-img-${p.slug}" src="media/parts/${p.slug}_asm.webp" alt="${p.name} 3D studio render"
+               class="w-full h-full object-contain cursor-zoom-in transition-transform duration-300 hover:scale-105"
+               onclick="openLightbox(this.src, '${p.name} — ${p.plate} (${p.dims})')" />
+          <div class="absolute bottom-2.5 right-2.5 flex rounded-lg overflow-hidden border border-border-dim bg-surface/90 p-0.5 text-[10px] font-mono">
+            <button type="button" class="part-toggle active px-2.5 py-1 rounded-md transition-colors" data-slug="${p.slug}" data-mode="asm">3D View</button>
+            <button type="button" class="part-toggle px-2.5 py-1 rounded-md text-gray-300 transition-colors" data-slug="${p.slug}" data-mode="print">Print Bed</button>
+          </div>
+        </div>
+        <div class="p-5 flex-1 flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="font-mono text-[11px] text-electric-blue">${p.plate}</span>
+            <div class="flex items-center gap-1">${swatches}</div>
+          </div>
+          <h3 class="font-mono font-bold text-white text-base">${p.name}</h3>
+          <p class="text-xs text-gray-400 mt-2 leading-relaxed flex-1">${p.desc}</p>
+          <div class="mt-4 pt-3 border-t border-border-dim flex items-center justify-between font-mono text-[11px] text-gray-400">
+            <span>${p.dims}</span>
+            <span class="text-solar-yellow">${p.weight}</span>
+          </div>
+        </div>
+      `;
+      partsGrid.appendChild(card);
+    });
+
+    function setPartMode(slug, mode) {
+      document.getElementById(`part-img-${slug}`).src = `media/parts/${slug}_${mode}.webp`;
+      document.querySelectorAll(`.part-toggle[data-slug="${slug}"]`).forEach(btn => {
+        const active = btn.dataset.mode === mode;
+        btn.classList.toggle('active', active);
+        btn.classList.toggle('text-gray-300', !active);
+      });
+    }
+
+    function setAllPartModes(mode) {
+      PARTS_DATA.forEach(p => setPartMode(p.slug, mode));
+    }
+
+    partsGrid.addEventListener('click', e => {
+      const btn = e.target.closest('.part-toggle');
+      if (btn) setPartMode(btn.dataset.slug, btn.dataset.mode);
+    });
+
+    // =========================================================================
+    // 6. Interactive 5-Step Zero-Hardware Assembly Walkthrough
+    // =========================================================================
+    const ASM_STEPS = [
+      {
+        num: '01',
+        title: 'Drop In the Solar Yellow Deck Insert',
+        desc: 'Align the 3 Beyblade X holes and 3 Spare Bit holsters of the face-down multi-color Deck Insert and drop it flush into the recessed top shelf of Base Hull.',
+        tol: '0.30 mm XY slip clearance seats the deck cleanly inside the 3.2 mm Obsidian outer lip with zero glue.',
+      },
+      {
+        num: '02',
+        title: 'Lower the SUPERNOVA Reactor Dial',
+        desc: 'Insert the solid Ø20.0 mm central spindle of the SUPERNOVA Reactor Dial straight down through the center bore of Base Hull until the 3 Star-Claws rest cleanly above the hub.',
+        tol: '0.45 mm radial spindle bearing clearance (Ø20.0 mm shaft inside Ø20.9 mm bore) delivers butter-smooth spin.',
+      },
+      {
+        num: '03',
+        title: 'Twist-Lock the Conical Bayonet Cap (60°)',
+        desc: 'Flip the base over, align the Nebula Purple Bottom Core Cap so its 3 internal hooks clear the spindle lugs, press flush into the recessed underside, and twist 60° until it snaps locked!',
+        tol: 'Self-centering 45° conical bearing + 3 XY-plane compliant spring nibs deliver an audible CLICK at 0° & 60° while staying recessed 0.6 mm above the table.',
+      },
+      {
+        num: '04',
+        title: 'Attach Armored Lids 01, 02, 03 & Slide Hinge Pins',
+        desc: 'Match Lid 01 to Bay 1, Lid 02 to Bay 2, and Lid 03 to Bay 3. Nest each central hinge knuckle between the base knuckles and push one horizontal Solar Yellow Hinge Pin through until flush.',
+        tol: '0.35 mm radial hinge clearance (Ø3.6 mm D-pin in Ø4.3 mm teardrop bore) + 0.55 mm axial knuckle gap = effortless 130° swing.',
+      },
+      {
+        num: '05',
+        title: 'Load 3 Beyblades + 3 Spare Bits & Twist to Deadbolt!',
+        desc: 'Seat 3 full-size Beyblade X tops in the stepped Bit-tip wells and 3 Spare Bits in the interstitial holsters. Close all 3 armored wings and twist the SUPERNOVA Core 60° until it CLICKS locked!',
+        tol: '0.55 mm vertical clearance between Dial Star-Claws and Lid Locking Tongues gives effortless twisting + rock-solid 8.4 mm radial deadbolt overlap.',
+      },
+    ];
+
+    let curStep = 0;
+    const asmImg = document.getElementById('asm-img');
+    const asmCounter = document.getElementById('asm-counter');
+    const asmList = document.getElementById('asm-steps-list');
+    const asmTol = document.getElementById('asm-tolerance-note');
+
+    ASM_STEPS.forEach((st, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'step-btn w-full text-left p-4 rounded-xl border border-border-dim bg-surface-card transition-all';
+      btn.dataset.idx = idx;
+      btn.innerHTML = `
+        <div class="flex items-start gap-3">
+          <span class="font-mono text-xs font-bold px-2 py-0.5 rounded bg-solar-yellow/15 text-solar-yellow shrink-0 mt-0.5">${st.num}</span>
+          <div>
+            <div class="font-mono font-bold text-sm text-white">${st.title}</div>
+            <p class="text-xs text-gray-400 mt-1 leading-relaxed">${st.desc}</p>
+          </div>
+        </div>
+      `;
+      btn.addEventListener('click', () => setAssemblyStep(idx));
+      asmList.appendChild(btn);
+    });
+
+    function setAssemblyStep(idx) {
+      curStep = ((idx % ASM_STEPS.length) + ASM_STEPS.length) % ASM_STEPS.length;
+      const st = ASM_STEPS[curStep];
+      asmImg.src = `media/assembly/asm_${st.num}.webp`;
+      asmImg.alt = `Step ${st.num}: ${st.title}`;
+      asmCounter.textContent = `Step ${curStep + 1} / ${ASM_STEPS.length}`;
+      asmTol.textContent = st.tol;
+      document.querySelectorAll('.step-btn').forEach((b, i) => b.classList.toggle('active', i === curStep));
+    }
+    setAssemblyStep(0);
+
+    document.getElementById('asm-prev').addEventListener('click', () => setAssemblyStep(curStep - 1));
+    document.getElementById('asm-next').addEventListener('click', () => setAssemblyStep(curStep + 1));
+
+    // =========================================================================
+    // 7. Lightbox Helper
+    // =========================================================================
+    function openLightbox(src, caption) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-cap').textContent = caption || '';
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+</body>
+</html>
